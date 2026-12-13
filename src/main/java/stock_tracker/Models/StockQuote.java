@@ -1,4 +1,4 @@
-package stock_tracker;
+package stock_tracker.models;
 
 import java.net.URI;
 import java.net.http.HttpClient;
