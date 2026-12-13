@@ -99,6 +99,17 @@ function Sidebar({
                 </div>
 
                 {!collapsed && <span>Stock Tracker</span>}
+
+                <button
+                    className="sidebar-toggle"
+                    onClick={onToggle}
+                    title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                >
+                    <ChevronLeft
+                        size={18}
+                        className={collapsed ? "rotated" : ""}
+                    />
+                </button>
             </div>
 
             <nav className="sidebar-nav">
@@ -107,16 +118,6 @@ function Sidebar({
                 {renderSection("PREFERENCES", preferences)}
             </nav>
 
-            <button
-                className="sidebar-toggle"
-                onClick={onToggle}
-                title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            >
-                <ChevronLeft
-                    size={18}
-                    className={collapsed ? "rotated" : ""}
-                />
-            </button>
     </aside>
     );
 }
