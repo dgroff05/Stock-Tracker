@@ -1,0 +1,54 @@
+/**
+ * Create the stat cards used for display
+ */
+
+import type { LucideIcon } from "lucide-react";
+
+interface StatCardProps {
+    title: string;
+    value: number;
+    format?: "currency" | "number" | "percentage";
+    change?: string;
+    icon: LucideIcon;
+    positive?: boolean;
+}
+
+function StatCard({
+    title,
+    value,
+    format = "currency",
+    change,
+    icon: Icon,
+    positive
+}: StatCardProps) {
+
+    const formattedValue = {
+        currency: value.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD"
+        }),
+        number: value.toLocaleString("en-US"),
+        percentage: `${value.toFixed(2)}%`
+    }[format];
+
+    return (
+        <div className="stat-card">
+            <div className="stat-card-header">
+                <span>{title}</span>
+                <Icon size={20} />
+            </div>
+
+            <div className="stat-card-value">
+                {formattedValue}
+            </div>
+
+            {change && (
+                <div className={positive ? "positive" : "negative"}>
+                    {change}
+                </div>
+            )}
+        </div>
+    );
+}
+
+export default StatCard;

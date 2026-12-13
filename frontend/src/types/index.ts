@@ -1,0 +1,28 @@
+/**
+ * Declares the types used for frontend
+ */
+
+export interface Stock {
+    ticker: string;
+    companyName: string;
+    shares: number;
+    averageCost: number;
+    currentPrice: number;
+}
+
+export interface Transaction {
+    id: number;
+    ticker: string;
+    type: "BUY" | "SELL";
+    shares: number;
+    price: number;
+    date: string;
+}
+
+export interface PortfolioSummary {
+    portfolioValue: number;
+    totalInvested: number;
+    gainLoss: number;
+    gainLossPercentage: number;
+    positions: number;
+}
