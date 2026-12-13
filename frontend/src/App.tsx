@@ -1,23 +1,42 @@
-import StockCard from "./components/StockCard"
+import { useState } from "react";
+
+import Sidebar from "./components/Sidebar";
+import Topbar from "./components/Topbar";
+import Dashboard from "./pages/Dashboard";
+
+import "./App.css";
 
 function App() {
-  return (
-    <div>
-    <h1>My Portfolio</h1>
+    const [collapsed, setCollapsed] = useState(false);
+    const [activePage, setActivePage] = useState("Dashboard");
 
-    <StockCard
-        ticker="AAPL"
-        companyName="Apple Inc."
-        price={250.50}
-    />
+    return (
+        <div className="app-layout">
 
-    <StockCard
-        ticker="MSFT"
-        companyName="Microsoft"
-        price={450.00}
-    />
-</div>
-  )
+            <Sidebar
+                collapsed={collapsed}
+                onToggle={() => setCollapsed(!collapsed)}
+                activePage={activePage}
+                onNavigate={setActivePage}
+            />
+
+            <main className="main-content">
+                <Topbar pageTitle={activePage} />
+
+                <div className="page-content">
+                    {activePage === "Dashboard" ? (
+                        <Dashboard />
+                    ) : (
+                        <div className="coming-soon">
+                            <h1>{activePage}</h1>
+                            <p>This page is coming soon.</p>
+                        </div>
+                    )}
+                </div>
+            </main>
+
+        </div>
+    );
 }
 
-export default App
+export default App;
