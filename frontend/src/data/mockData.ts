@@ -3,7 +3,7 @@
  * Will be replaced later with working backend data.
  */
 
-import type {Stock, Transaction, PortfolioSummary} from "../types";
+import type {Stock, StockPricePoint, Transaction, PortfolioSummary} from "../types";
 
 // sample portfolio summary
 export const portfolioSummary: PortfolioSummary = {
@@ -54,6 +54,58 @@ export const stocks: Stock[] = [
         currentPrice: 175.00
     }
 ];
+
+/**
+ * Historical stock prices used by the Portfolio performance chart.
+ *
+ * The object is organized by ticker symbol.
+ *
+ * For example:
+ * stockPriceHistory["AAPL"] returns Apple's historical price data.
+ *
+ * These values are fictional sample data for frontend development.
+ */
+export const stockPriceHistory: Record<string, StockPricePoint[]> = {
+    AAPL: [
+        { date: "Dec 1", price: 205 },
+        { date: "Dec 3", price: 208 },
+        { date: "Dec 5", price: 204 },
+        { date: "Dec 7", price: 211 },
+        { date: "Dec 9", price: 209 },
+        { date: "Dec 11", price: 213 },
+        { date: "Dec 13", price: 215 }
+    ],
+
+    MSFT: [
+        { date: "Dec 1", price: 405 },
+        { date: "Dec 3", price: 410 },
+        { date: "Dec 5", price: 408 },
+        { date: "Dec 7", price: 416 },
+        { date: "Dec 9", price: 419 },
+        { date: "Dec 11", price: 422 },
+        { date: "Dec 13", price: 425 }
+    ],
+
+    NVDA: [
+        { date: "Dec 1", price: 125 },
+        { date: "Dec 3", price: 128 },
+        { date: "Dec 5", price: 130 },
+        { date: "Dec 7", price: 127 },
+        { date: "Dec 9", price: 138 },
+        { date: "Dec 11", price: 141 },
+        { date: "Dec 13", price: 145 }
+    ],
+
+    GOOGL: [
+        { date: "Dec 1", price: 168 },
+        { date: "Dec 3", price: 170 },
+        { date: "Dec 5", price: 169 },
+        { date: "Dec 7", price: 172 },
+        { date: "Dec 9", price: 173 },
+        { date: "Dec 11", price: 174 },
+        { date: "Dec 13", price: 175 }
+    ]
+};
 
 // sample array of transactions
 export const transactions: Transaction[] = [

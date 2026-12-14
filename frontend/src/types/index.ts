@@ -10,6 +10,16 @@ export interface Stock {
     currentPrice: number;
 }
 
+/**
+ * Represents a stock's price at a particular point in time.
+ *
+ * We use this interface for the historical stock performance chart.
+ */
+export interface StockPricePoint {
+    date: string;
+    price: number;
+}
+
 export interface Transaction {
     id: number;
     ticker: string;
