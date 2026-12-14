@@ -2,41 +2,40 @@
 import { useState } from "react";
 
 import HoldingsList from "../components/HoldingsList";
+import StockPerformanceChart from "../components/StockPerformanceChart";
+import PortfolioAllocation from "../components/PortfolioAllocation";
 
-import { stocks } from "../data/mockData";
+import {
+    stocks,
+    stockPriceHistory
+} from "../data/mockData";
 
 /**
  * Portfolio page
  *
- * This component acts as the parent for the different
- * sections of the Portfolio page.
- *
- * It manages the selected stock and passes that information
- * down to child components through props.
+ * Coordinates the holdings list, selected stock chart,
+ * and overall portfolio allocation.
  */
 function Portfolio() {
 
-    /**
-     * Tracks which stock the user currently has selected.
-     *
-     * We use the first stock in our mock data as the default.
-     *
-     * The || "" provides a fallback in case the stocks array
-     * is empty.
-     */
+    // Tracks the currently selected stock.
     const [selectedTicker, setSelectedTicker] = useState(
         stocks[0]?.ticker || ""
     );
 
-    /**
-     * Find the complete Stock object matching the selected ticker.
-     *
-     * find() returns the first matching object, or undefined
-     * if no matching stock exists.
-     */
+    // Find the selected Stock object.
     const selectedStock = stocks.find(
         (stock) => stock.ticker === selectedTicker
     );
+
+    /**
+     * Look up historical price data using the selected ticker.
+     *
+     * The fallback empty array prevents the chart from receiving
+     * undefined if historical data is unavailable.
+     */
+    const selectedPriceHistory =
+        stockPriceHistory[selectedTicker] || [];
 
     return (
         <div className="portfolio-page">
@@ -52,46 +51,45 @@ function Portfolio() {
             {/* Main Portfolio content */}
             <div className="portfolio-layout">
 
-                {/* Left column: holdings list */}
+                {/* Left: holdings list */}
                 <div className="portfolio-holdings">
+
                     <HoldingsList
                         stocks={stocks}
                         selectedTicker={selectedTicker}
                         onSelectStock={setSelectedTicker}
                     />
+
                 </div>
 
-                {/* Right column: selected stock details */}
-                <div className="portfolio-details">
+                {/* Right: charts */}
+                <div className="portfolio-charts">
 
-                    {selectedStock ? (
-                        <div className="portfolio-placeholder">
-                            <span className="selected-stock-ticker">
-                                {selectedStock.ticker}
-                            </span>
+                    {/* Selected stock performance */}
+                    <div className="portfolio-chart-panel">
 
-                            <h3>{selectedStock.companyName}</h3>
+                        {selectedStock ? (
+                            <StockPerformanceChart
+                                stock={selectedStock}
+                                priceHistory={selectedPriceHistory}
+                            />
+                        ) : (
+                            <div className="portfolio-placeholder">
+                                <h3>No stock selected</h3>
+                                <p>Select a holding to view its performance.</p>
+                            </div>
+                        )}
 
-                            <p>
-                                Current Price: $
-                                {selectedStock.currentPrice.toFixed(2)}
-                            </p>
+                    </div>
 
-                            <p>
-                                {selectedStock.shares} shares owned
-                            </p>
+                    {/* Overall portfolio allocation */}
+                    <div className="portfolio-chart-panel">
 
-                            <p>
-                                Average Cost: $
-                                {selectedStock.averageCost.toFixed(2)}
-                            </p>
-                        </div>
-                    ) : (
-                        <div className="portfolio-placeholder">
-                            <h3>No stock selected</h3>
-                            <p>Add a holding to get started.</p>
-                        </div>
-                    )}
+                        <PortfolioAllocation
+                            stocks={stocks}
+                        />
+
+                    </div>
 
                 </div>
 

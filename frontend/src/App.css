@@ -625,11 +625,13 @@ tbody tr:last-child td {
     font-size: 13px;
 }
 
-/* Main two-column layout */
+/* ==============================
+   Portfolio Layout
+   ============================== */
 
-.portfolio-layout {
+   .portfolio-layout {
     display: grid;
-    grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.65fr);
+    grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.5fr);
     gap: 20px;
     align-items: stretch;
 }
@@ -638,45 +640,22 @@ tbody tr:last-child td {
     min-width: 0;
 }
 
-.portfolio-details {
+.portfolio-charts {
+    display: grid;
+    grid-template-rows: minmax(280px, 1.15fr) minmax(220px, 0.85fr);
+    gap: 20px;
     min-width: 0;
-    min-height: 400px;
 }
 
-/* Temporary selected-stock details panel */
+.portfolio-chart-panel {
+    min-width: 0;
+    min-height: 0;
+}
 
-.portfolio-placeholder {
+.portfolio-chart-panel .portfolio-placeholder {
+    min-height: 0;
     height: 100%;
-    min-height: 400px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    text-align: center;
-}
-
-.portfolio-placeholder h3 {
-    margin: 4px 0;
-    font-size: 20px;
-}
-
-.portfolio-placeholder p {
-    margin: 2px 0;
-    color: var(--text-secondary);
-    font-size: 13px;
-}
-
-.selected-stock-ticker {
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
+    box-sizing: border-box;
 }
 
 /* Responsive layout */
@@ -686,7 +665,235 @@ tbody tr:last-child td {
         grid-template-columns: 1fr;
     }
 
-    .portfolio-details {
-        min-height: 300px;
+    .portfolio-charts {
+        grid-template-rows: 300px 260px;
     }
 }
+
+
+/* ==============================
+   Portfolio Chart Cards
+   ============================== */
+
+   .stock-performance-card,
+   .portfolio-allocation-card {
+       width: 100%;
+       height: 100%;
+       box-sizing: border-box;
+       background: var(--surface);
+       border: 1px solid var(--border);
+       border-radius: 12px;
+       padding: 20px;
+       overflow: hidden;
+   }
+   
+   .stock-chart-header,
+   .allocation-header {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       gap: 12px;
+   }
+   
+   .stock-chart-header h3,
+   .allocation-header h3 {
+       margin: 4px 0 0;
+       font-size: 15px;
+       font-weight: 600;
+   }
+   
+   .chart-subtitle {
+       margin: 0;
+       color: var(--text-secondary);
+       font-size: 10px;
+       font-weight: 600;
+       letter-spacing: 0.8px;
+   }
+   
+   .stock-chart-price {
+       text-align: right;
+   }
+   
+   .stock-chart-price h3 {
+       font-size: 19px;
+       margin: 0 0 4px;
+   }
+   
+   .stock-chart-price span {
+       font-size: 11px;
+       font-weight: 600;
+   }
+   
+   .positive {
+       color: var(--positive);
+   }
+   
+   .negative {
+       color: var(--negative);
+   }
+   
+   /* ==============================
+      Chart Range Selector
+      ============================== */
+   
+   .chart-range-selector {
+       display: flex;
+       gap: 5px;
+       margin-top: 18px;
+   }
+   
+   .chart-range-selector button {
+       border: none;
+       border-radius: 5px;
+       background: transparent;
+       color: var(--text-secondary);
+       padding: 6px 10px;
+       font-size: 11px;
+       cursor: pointer;
+   }
+   
+   .chart-range-selector button:hover {
+       background: var(--surface-hover);
+       color: var(--text-primary);
+   }
+   
+   .chart-range-selector button.active {
+       background: rgba(117, 230, 218, 0.12);
+       color: var(--accent);
+       font-weight: 600;
+   }
+   
+   /* ==============================
+      Stock Performance Chart
+      ============================== */
+   
+   .stock-chart-container {
+       width: 100%;
+       height: calc(100% - 105px);
+       min-height: 150px;
+       margin-top: 8px;
+   }
+   
+   .chart-empty-state,
+   .allocation-empty-state {
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       height: 100%;
+       color: var(--text-secondary);
+       font-size: 13px;
+   }
+   
+   /* ==============================
+      Portfolio Allocation
+      ============================== */
+   
+   .allocation-position-count {
+       color: var(--text-secondary);
+       font-size: 11px;
+   }
+   
+   .allocation-content {
+       display: grid;
+       grid-template-columns: minmax(130px, 0.85fr) minmax(0, 1.15fr);
+       align-items: center;
+       gap: 16px;
+       height: calc(100% - 45px);
+       min-height: 150px;
+   }
+   
+   .allocation-chart {
+       position: relative;
+       width: 100%;
+       height: 100%;
+       min-height: 150px;
+   }
+   
+   .allocation-center {
+       position: absolute;
+       top: 50%;
+       left: 50%;
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+       gap: 4px;
+       transform: translate(-50%, -50%);
+       pointer-events: none;
+       white-space: nowrap;
+   }
+   
+   .allocation-center span {
+       color: var(--text-secondary);
+       font-size: 10px;
+   }
+   
+   .allocation-center strong {
+       font-size: 13px;
+       font-weight: 600;
+   }
+   
+   .allocation-legend {
+       display: flex;
+       flex-direction: column;
+       gap: 9px;
+       max-height: 190px;
+       overflow-y: auto;
+       padding-right: 4px;
+   }
+   
+   .allocation-legend-item,
+   .allocation-legend-name,
+   .allocation-legend-value {
+       display: flex;
+       align-items: center;
+   }
+   
+   .allocation-legend-item {
+       justify-content: space-between;
+       gap: 8px;
+       font-size: 11px;
+   }
+   
+   .allocation-legend-name {
+       gap: 7px;
+       font-weight: 500;
+   }
+   
+   .allocation-color {
+       width: 8px;
+       height: 8px;
+       flex-shrink: 0;
+       border-radius: 50%;
+   }
+   
+   .allocation-legend-value {
+       flex-direction: column;
+       align-items: flex-end;
+       gap: 2px;
+       color: var(--text-secondary);
+       font-size: 10px;
+       white-space: nowrap;
+   }
+   
+   /* ==============================
+      Responsive Chart Layout
+      ============================== */
+   
+   @media (max-width: 1100px) {
+       .allocation-content {
+           grid-template-columns: minmax(110px, 0.8fr) minmax(0, 1.2fr);
+           gap: 8px;
+       }
+   
+       .stock-performance-card,
+       .portfolio-allocation-card {
+           padding: 15px;
+       }
+   }
+   
+   @media (max-width: 900px) {
+       .portfolio-charts {
+           grid-template-rows: 320px 280px;
+       }
+   }
+   

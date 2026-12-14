@@ -52,6 +52,62 @@ export const stocks: Stock[] = [
         shares: 12,
         averageCost: 165.00,
         currentPrice: 175.00
+    },
+    {
+        ticker: "AMZN",
+        companyName: "Amazon",
+        shares: 8,
+        averageCost: 180,
+        currentPrice: 195
+    },
+    {
+        ticker: "TSLA",
+        companyName: "Tesla",
+        shares: 6,
+        averageCost: 250,
+        currentPrice: 230
+    },
+    {
+        ticker: "META",
+        companyName: "Meta Platforms",
+        shares: 5,
+        averageCost: 500,
+        currentPrice: 620
+    },
+    {
+        ticker: "JPM",
+        companyName: "JPMorgan Chase",
+        shares: 10,
+        averageCost: 220,
+        currentPrice: 245
+    },
+    {
+        ticker: "COST",
+        companyName: "Costco",
+        shares: 3,
+        averageCost: 900,
+        currentPrice: 950
+    },
+    {
+        ticker: "AMD",
+        companyName: "Advanced Micro Devices",
+        shares: 12,
+        averageCost: 150,
+        currentPrice: 165
+    },
+    {
+        ticker: "NFLX",
+        companyName: "Netflix",
+        shares: 4,
+        averageCost: 700,
+        currentPrice: 680
+    },
+    {
+        ticker: "DIS",
+        companyName: "Walt Disney",
+        shares: 15,
+        averageCost: 100,
+        currentPrice: 112
     }
 ];
 
@@ -104,6 +160,78 @@ export const stockPriceHistory: Record<string, StockPricePoint[]> = {
         { date: "Dec 9", price: 173 },
         { date: "Dec 11", price: 174 },
         { date: "Dec 13", price: 175 }
+    ],
+    AMZN: [
+        { date: "Dec 1", price: 185 },
+        { date: "Dec 3", price: 187 },
+        { date: "Dec 5", price: 184 },
+        { date: "Dec 7", price: 190 },
+        { date: "Dec 9", price: 192 },
+        { date: "Dec 11", price: 193 },
+        { date: "Dec 13", price: 195 }
+    ],
+    TSLA: [
+        { date: "Dec 1", price: 265 },
+        { date: "Dec 3", price: 260 },
+        { date: "Dec 5", price: 255 },
+        { date: "Dec 7", price: 248 },
+        { date: "Dec 9", price: 245 },
+        { date: "Dec 11", price: 238 },
+        { date: "Dec 13", price: 230 }
+    ],
+    META: [
+        { date: "Dec 1", price: 570 },
+        { date: "Dec 3", price: 580 },
+        { date: "Dec 5", price: 575 },
+        { date: "Dec 7", price: 590 },
+        { date: "Dec 9", price: 600 },
+        { date: "Dec 11", price: 610 },
+        { date: "Dec 13", price: 620 }
+    ],
+    JPM: [
+        { date: "Dec 1", price: 232 },
+        { date: "Dec 3", price: 235 },
+        { date: "Dec 5", price: 231 },
+        { date: "Dec 7", price: 238 },
+        { date: "Dec 9", price: 240 },
+        { date: "Dec 11", price: 243 },
+        { date: "Dec 13", price: 245 }
+    ],
+    COST: [
+        { date: "Dec 1", price: 920 },
+        { date: "Dec 3", price: 925 },
+        { date: "Dec 5", price: 918 },
+        { date: "Dec 7", price: 930 },
+        { date: "Dec 9", price: 940 },
+        { date: "Dec 11", price: 945 },
+        { date: "Dec 13", price: 950 }
+    ],
+    AMD: [
+        { date: "Dec 1", price: 155 },
+        { date: "Dec 3", price: 152 },
+        { date: "Dec 5", price: 157 },
+        { date: "Dec 7", price: 160 },
+        { date: "Dec 9", price: 158 },
+        { date: "Dec 11", price: 162 },
+        { date: "Dec 13", price: 165 }
+    ],
+    NFLX: [
+        { date: "Dec 1", price: 720 },
+        { date: "Dec 3", price: 715 },
+        { date: "Dec 5", price: 710 },
+        { date: "Dec 7", price: 705 },
+        { date: "Dec 9", price: 695 },
+        { date: "Dec 11", price: 690 },
+        { date: "Dec 13", price: 680 }
+    ],
+    DIS: [
+        { date: "Dec 1", price: 104 },
+        { date: "Dec 3", price: 105 },
+        { date: "Dec 5", price: 103 },
+        { date: "Dec 7", price: 107 },
+        { date: "Dec 9", price: 109 },
+        { date: "Dec 11", price: 110 },
+        { date: "Dec 13", price: 112 }
     ]
 };
 
