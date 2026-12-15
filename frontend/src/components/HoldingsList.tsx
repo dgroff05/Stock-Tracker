@@ -2,6 +2,7 @@
 import type { Stock } from "../types";
 import { TrendingUp, TrendingDown, ArrowUpDown } from "lucide-react";
 import { useState } from "react";
+import { calculatePercentageReturn } from "../utils/stockCalculations";
 
 /**
  * Defines the information HoldingsList expects from its parent.
@@ -19,20 +20,6 @@ interface HoldingsListProps {
     onSelectStock: (ticker: string) => void;
 }
 
-/**
- * Calculates the percentage return for an individual holding.
- *
- * Formula:
- * ((Current Price - Average Cost) / Average Cost) * 100
- *
- * We calculate this rather than storing it so that the result
- * always reflects the latest stock price and average cost.
- */
-function calculateReturn(stock: Stock): number {
-    const gainLoss = stock.currentPrice - stock.averageCost;
-
-    return (gainLoss / stock.averageCost) * 100;
-}
 
 /**
  * Displays the user's holdings ranked by percentage performance.
@@ -70,10 +57,10 @@ function HoldingsList({
     const sortedStocks = [...stocks].sort((a, b) => {
 
         if (bestPerformersFirst) {
-            return calculateReturn(b) - calculateReturn(a);
+            return calculatePercentageReturn(b) - calculatePercentageReturn(a);
         }
 
-        return calculateReturn(a) - calculateReturn(b);
+        return calculatePercentageReturn(a) - calculatePercentageReturn(b);
     });
 
     // Calculate how many pages are needed.
@@ -133,7 +120,7 @@ function HoldingsList({
                 {displayedStocks.map((stock) => {
 
                     // Calculate this stock's return.
-                    const stockReturn = calculateReturn(stock);
+                    const stockReturn = calculatePercentageReturn(stock);
 
                     // Determine whether this stock is currently selected.
                     const isSelected = stock.ticker === selectedTicker;

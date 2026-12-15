@@ -4,6 +4,7 @@ import { useState } from "react";
 import HoldingsList from "../components/HoldingsList";
 import StockPerformanceChart from "../components/StockPerformanceChart";
 import PortfolioAllocation from "../components/PortfolioAllocation";
+import PortfolioSummary from "../components/PortfolioSummary";
 
 import {
     stocks,
@@ -47,6 +48,9 @@ function Portfolio() {
                     <p>Manage and monitor your investments.</p>
                 </div>
             </div>
+
+            {/* Portfolio Summary section */}
+            <PortfolioSummary stocks={stocks}/>
 
             {/* Main Portfolio content */}
             <div className="portfolio-layout">

@@ -8,6 +8,7 @@ import {
 } from "recharts";
 
 import type { Stock } from "../types";
+import { calculateMarketValue } from "../utils/stockCalculations";
 
 /**
  * Information required by the allocation chart.
@@ -51,7 +52,7 @@ function PortfolioAllocation({
      */
     const allocationData = stocks.map((stock) => {
 
-        const marketValue = stock.shares * stock.currentPrice;
+        const marketValue = calculateMarketValue(stock);
 
         return {
             ticker: stock.ticker,

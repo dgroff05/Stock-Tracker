@@ -11,6 +11,7 @@ interface StatCardProps {
     change?: string;
     icon: LucideIcon;
     positive?: boolean;
+    subtitle?: string;
 }
 
 function StatCard({
@@ -19,7 +20,8 @@ function StatCard({
     format = "currency",
     change,
     icon: Icon,
-    positive
+    positive,
+    subtitle
 }: StatCardProps) {
 
     const formattedValue = {
@@ -38,9 +40,21 @@ function StatCard({
                 <Icon size={20} />
             </div>
 
-            <div className="stat-card-value">
+            <div className={`stat-card-value ${
+                positive === undefined
+                    ? ""
+                    : positive
+                        ? "positive"
+                        : "negative"
+            }`}>
                 {formattedValue}
             </div>
+
+            {subtitle && (
+                <div className="stat-card-subtitle">
+                    {subtitle}
+                </div>
+            )}
 
             {change && (
                 <div className={positive ? "positive" : "negative"}>
