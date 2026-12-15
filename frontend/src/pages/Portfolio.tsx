@@ -5,6 +5,7 @@ import HoldingsList from "../components/HoldingsList";
 import StockPerformanceChart from "../components/StockPerformanceChart";
 import PortfolioAllocation from "../components/PortfolioAllocation";
 import PortfolioSummary from "../components/PortfolioSummary";
+import PositionsTable from "../components/PositionsTable";
 
 import {
     stocks,
@@ -43,9 +44,20 @@ function Portfolio() {
 
             {/* Page heading */}
             <div className="portfolio-page-header">
+                <title>Portfolio</title>
                 <div>
                     <h2>Portfolio</h2>
                     <p>Manage and monitor your investments.</p>
+                </div>
+
+                <div>
+                    <button>
+                        <p>BUY</p>
+                    </button>
+
+                    <button>
+                        <p>SELL</p>
+                    </button>
                 </div>
             </div>
 
@@ -98,6 +110,17 @@ function Portfolio() {
                 </div>
 
             </div>
+            {/* Search Bar */}
+
+
+
+            {/* Detailed Holdings List */}
+            <div>
+                <PositionsTable
+                    stocks={stocks}
+                />
+            </div>
+
         </div>
     );
 }

@@ -147,7 +147,7 @@ function HoldingsList({
                             </div>
 
                             {/* Performance information */}
-                            <div className="holding-performance">
+                            <div className={`holding-performance ${isPositive ? "positive" : "negative"}`}>
 
                                 {isPositive ? (
                                     <TrendingUp size={16} />
@@ -180,7 +180,7 @@ function HoldingsList({
                 <div className="holdings-pagination">
 
                     <span className="pagination-info">
-                        Showing {startIndex + 1}–{Math.min(endIndex, stocks.length)}
+                        Showing {startIndex + 1}-{Math.min(endIndex, stocks.length)}
                         {" "}of {stocks.length}
                     </span>
 

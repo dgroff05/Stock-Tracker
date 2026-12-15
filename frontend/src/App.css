@@ -937,4 +937,76 @@ tbody tr:last-child td {
            grid-template-rows: 320px 280px;
        }
    }
-   
+
+/* Detailed Portfolio Table */
+/* Column headers and stock rows share the same layout */
+.detailed-holdings-header,
+.detailed-holding {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 1.5fr)
+        repeat(6, minmax(100px, 1fr));
+    align-items: center;
+    gap: 12px;
+}
+
+.holdings-column-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.holdings-column-header button {
+  justify-content: flex-start;
+}
+
+.detailed-holding {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+
+.detailed-holding:hover {
+  background: var(--surface-hover);
+}
+
+.detailed-holding > div:not(:first-child) {
+  font-variant-numeric: tabular-nums;
+}
+
+.positions-table-content {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.positions-table-content > * {
+  min-width: 900px;
+}
+
+.pagination-page-size {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  padding: 7px 28px 7px 10px;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.pagination-page-size:hover {
+  border-color: var(--accent);
+}
+
+.pagination-page-size:focus {
+  border-color: var(--accent);
+}
+
+.pagination-page-size option {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
