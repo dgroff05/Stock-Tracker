@@ -2,7 +2,9 @@ import { useState } from "react";
 
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
+
 import Dashboard from "./pages/Dashboard";
+import Portfolio from "./pages/Portfolio";
 
 import "./App.css";
 
@@ -12,6 +14,8 @@ function App() {
 
     return (
         <div className="app-layout">
+
+            <title>Stock Tracker</title>
 
             <Sidebar
                 collapsed={collapsed}
@@ -26,6 +30,8 @@ function App() {
                 <div className="page-content">
                     {activePage === "Dashboard" ? (
                         <Dashboard />
+                    ) : activePage === "Portfolio" ? (
+                        <Portfolio />
                     ) : (
                         <div className="coming-soon">
                             <h1>{activePage}</h1>

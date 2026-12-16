@@ -4,7 +4,9 @@
   background: var(--background);
 }
 
-/* Sidebar */
+/* ==============================
+   Sidebar Tab
+============================== */
 
 .sidebar {
   width: 245px;
@@ -109,12 +111,18 @@
   transform: rotate(180deg);
 }
 
-/* Main content */
+/* ==============================
+   Main Content
+============================== */
 
 .main-content {
   flex: 1;
   min-width: 0;
 }
+
+/* ==============================
+   Topbar
+============================== */
 
 .topbar {
   height: 72px;
@@ -181,6 +189,10 @@
   font-size: 13px;
   margin: 0;
 }
+
+/* ==============================
+   Dashboard Page
+============================== */
 
 /* Statistics */
 
@@ -402,4 +414,702 @@ tbody tr:last-child td {
   .chart-container {
       height: 240px;
   }
+}
+
+
+
+
+
+/* ==============================
+   Portfolio Page
+============================== */
+
+   .portfolio-page {
+    width: 100%;
+}
+
+.portfolio-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.portfolio-page-header h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.portfolio-page-header p {
+    margin: 6px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* ==============================
+   Portfolio Layout
+   ============================== */
+
+   .portfolio-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.5fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.portfolio-holdings {
+    min-width: 0;
+}
+
+.portfolio-charts {
+    display: grid;
+    grid-template-rows: minmax(280px, 1.15fr) minmax(220px, 0.85fr);
+    gap: 20px;
+    min-width: 0;
+}
+
+.portfolio-chart-panel {
+    min-width: 0;
+    min-height: 0;
+}
+
+.portfolio-chart-panel .portfolio-placeholder {
+    min-height: 0;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .portfolio-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-charts {
+        grid-template-rows: 300px 260px;
+    }
+}
+
+/* Portfolio Summary */
+.portfolio-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.portfolio-summary .stat-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Summary card subtitles */
+.stat-card-subtitle {
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+@media (max-width: 1200px) {
+  .portfolio-summary {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .portfolio-summary {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-summary {
+      grid-template-columns: 1fr;
+  }
+}
+
+/* ==============================
+   Holdings List
+   ============================== */
+
+   .holdings-list-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    height: 100%;
+}
+
+.holdings-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.holdings-list-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.holdings-list-header p {
+    margin: 5px 0 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.holdings-count {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.holdings-column-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 12px 10px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+}
+
+.holdings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.holding-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 13px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.holding-item:hover {
+    background: var(--surface-hover);
+}
+
+.holding-item.selected {
+    background: rgba(117, 230, 218, 0.08);
+    border-color: rgba(117, 230, 218, 0.3);
+}
+
+.holding-stock-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.holding-ticker {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.holding-company {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.holding-performance {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.holding-performance svg {
+    color: var(--positive);
+}
+
+.holding-performance:has(svg.lucide-trending-down) {
+    color: var(--negative);
+}
+
+.holding-performance:has(svg.lucide-trending-down) svg {
+    color: var(--negative);
+}
+
+.empty-holdings {
+    padding: 24px 12px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ==============================
+   Holdings Sorting
+   ============================== */
+
+   .holdings-sort-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.holdings-sort-button:hover {
+    color: var(--text-primary);
+}
+
+/* ==============================
+   Holdings Pagination
+   ============================== */
+
+.holdings-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.pagination-info {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination-button {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-primary);
+    padding: 6px 9px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.pagination-button:hover:not(:disabled) {
+    background: var(--surface-hover);
+}
+
+.pagination-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.pagination-page {
+    color: var(--text-secondary);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* ==============================
+   Portfolio Chart Cards
+   ============================== */
+
+   .stock-performance-card,
+   .portfolio-allocation-card {
+       width: 100%;
+       height: 100%;
+       box-sizing: border-box;
+       background: var(--surface);
+       border: 1px solid var(--border);
+       border-radius: 12px;
+       padding: 20px;
+       overflow: hidden;
+   }
+   
+   .stock-chart-header,
+   .allocation-header {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       gap: 12px;
+   }
+   
+   .stock-chart-header h3,
+   .allocation-header h3 {
+       margin: 4px 0 0;
+       font-size: 15px;
+       font-weight: 600;
+   }
+   
+   .chart-subtitle {
+       margin: 0;
+       color: var(--text-secondary);
+       font-size: 10px;
+       font-weight: 600;
+       letter-spacing: 0.8px;
+   }
+   
+   .stock-chart-price {
+       text-align: right;
+   }
+   
+   .stock-chart-price h3 {
+       font-size: 19px;
+       margin: 0 0 4px;
+   }
+   
+   .stock-chart-price span {
+       font-size: 11px;
+       font-weight: 600;
+   }
+   
+   .positive {
+       color: var(--positive);
+   }
+   
+   .negative {
+       color: var(--negative);
+   }
+   
+   /* ==============================
+      Chart Range Selector
+      ============================== */
+   
+   .chart-range-selector {
+       display: flex;
+       gap: 5px;
+       margin-top: 18px;
+   }
+   
+   .chart-range-selector button {
+       border: none;
+       border-radius: 5px;
+       background: transparent;
+       color: var(--text-secondary);
+       padding: 6px 10px;
+       font-size: 11px;
+       cursor: pointer;
+   }
+   
+   .chart-range-selector button:hover {
+       background: var(--surface-hover);
+       color: var(--text-primary);
+   }
+   
+   .chart-range-selector button.active {
+       background: rgba(117, 230, 218, 0.12);
+       color: var(--accent);
+       font-weight: 600;
+   }
+   
+   /* ==============================
+      Stock Performance Chart
+      ============================== */
+   
+   .stock-chart-container {
+       width: 100%;
+       height: calc(100% - 105px);
+       min-height: 150px;
+       margin-top: 8px;
+   }
+   
+   .chart-empty-state,
+   .allocation-empty-state {
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       height: 100%;
+       color: var(--text-secondary);
+       font-size: 13px;
+   }
+   
+   /* ==============================
+      Portfolio Allocation
+      ============================== */
+   
+   .allocation-position-count {
+       color: var(--text-secondary);
+       font-size: 11px;
+   }
+   
+   .allocation-content {
+       display: grid;
+       grid-template-columns: minmax(130px, 0.85fr) minmax(0, 1.15fr);
+       align-items: center;
+       gap: 16px;
+       height: calc(100% - 45px);
+       min-height: 150px;
+   }
+   
+   .allocation-chart {
+       position: relative;
+       width: 100%;
+       height: 100%;
+       min-height: 150px;
+   }
+   
+   .allocation-center {
+       position: absolute;
+       top: 50%;
+       left: 50%;
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+       gap: 4px;
+       transform: translate(-50%, -50%);
+       pointer-events: none;
+       white-space: nowrap;
+   }
+   
+   .allocation-center span {
+       color: var(--text-secondary);
+       font-size: 10px;
+   }
+   
+   .allocation-center strong {
+       font-size: 13px;
+       font-weight: 600;
+   }
+   
+   .allocation-legend {
+       display: flex;
+       flex-direction: column;
+       gap: 9px;
+       max-height: 190px;
+       overflow-y: auto;
+       padding-right: 4px;
+   }
+   
+   .allocation-legend-item,
+   .allocation-legend-name,
+   .allocation-legend-value {
+       display: flex;
+       align-items: center;
+   }
+   
+   .allocation-legend-item {
+       justify-content: space-between;
+       gap: 8px;
+       font-size: 11px;
+   }
+   
+   .allocation-legend-name {
+       gap: 7px;
+       font-weight: 500;
+   }
+   
+   .allocation-color {
+       width: 8px;
+       height: 8px;
+       flex-shrink: 0;
+       border-radius: 50%;
+   }
+   
+   .allocation-legend-value {
+       flex-direction: column;
+       align-items: flex-end;
+       gap: 2px;
+       color: var(--text-secondary);
+       font-size: 10px;
+       white-space: nowrap;
+   }
+   
+   /* ==============================
+      Responsive Chart Layout
+      ============================== */
+   
+   @media (max-width: 1100px) {
+       .allocation-content {
+           grid-template-columns: minmax(110px, 0.8fr) minmax(0, 1.2fr);
+           gap: 8px;
+       }
+   
+       .stock-performance-card,
+       .portfolio-allocation-card {
+           padding: 15px;
+       }
+   }
+   
+   @media (max-width: 900px) {
+       .portfolio-charts {
+           grid-template-rows: 320px 280px;
+       }
+   }
+
+/* Detailed Portfolio Table */
+/* Column headers and stock rows share the same layout */
+.detailed-holdings-header,
+.detailed-holding {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 1.5fr)
+        repeat(6, minmax(100px, 1fr));
+    align-items: center;
+    gap: 12px;
+}
+
+.holdings-column-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.holdings-column-header button {
+  justify-content: flex-start;
+}
+
+.detailed-holding {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+
+.detailed-holding:hover {
+  background: var(--surface-hover);
+}
+
+.detailed-holding > div:not(:first-child) {
+  font-variant-numeric: tabular-nums;
+}
+
+.positions-table-content {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.positions-table-content > * {
+  min-width: 900px;
+}
+
+.pagination-page-size {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  padding: 7px 28px 7px 10px;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.pagination-page-size:hover {
+  border-color: var(--accent);
+}
+
+.pagination-page-size:focus {
+  border-color: var(--accent);
+}
+
+.pagination-page-size option {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
+.positions-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 280px;
+  padding: 9px 12px;
+
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  color: var(--text-secondary);
+  transition: border-color 0.2s ease;
+}
+
+.positions-search:focus-within {
+  border-color: var(--accent);
+}
+
+.positions-search input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.positions-search input::placeholder {
+  color: var(--text-secondary);
+}
+
+.positions-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.buy-button,
+.sell-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 18px;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Buy button */
+.buy-button {
+    background-color: rgba(52, 199, 138, 0.12);
+    color: var(--positive);
+    border: 1px solid rgba(52, 199, 138, 0.3);
+}
+
+.buy-button:hover {
+    background-color: rgba(52, 199, 138, 0.2);
+    border-color: var(--positive);
+}
+
+/* Sell button */
+.sell-button {
+    background-color: rgba(240, 107, 115, 0.12);
+    color: var(--negative);
+    border: 1px solid rgba(240, 107, 115, 0.3);
+}
+
+.sell-button:hover {
+    background-color: rgba(240, 107, 115, 0.2);
+    border-color: var(--negative);
+}
+
+.portfolio-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }

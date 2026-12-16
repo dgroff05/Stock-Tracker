@@ -43,6 +43,7 @@ function Dashboard() {
 
         return (
             <div className="dashboard">
+                <title>Dashboard</title>
     
                 <div className="page-heading">
                     <div>
