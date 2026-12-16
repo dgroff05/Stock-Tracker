@@ -5,6 +5,7 @@ import Topbar from "./components/Topbar";
 
 import Dashboard from "./pages/Dashboard";
 import Portfolio from "./pages/Portfolio";
+import Analytics from "./pages/Analytics";
 
 import "./App.css";
 
@@ -32,6 +33,8 @@ function App() {
                         <Dashboard />
                     ) : activePage === "Portfolio" ? (
                         <Portfolio />
+                    ) : activePage === "Analytics" ? (
+                        <Analytics />
                     ) : (
                         <div className="coming-soon">
                             <h1>{activePage}</h1>

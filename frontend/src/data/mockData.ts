@@ -24,11 +24,15 @@ export const portfolio: PortfolioSummary = {
 }
 
 // sample array of Stocks
+
+// sample array of Stocks
 export const stocks: Stock[] = [
     {
         ticker: "AAPL",
         companyName: "Apple Inc.",
         shares: 20,
+        sector: "technology",
+        industry: "consumer electronics",
         averageCost: 190.00,
         currentPrice: 215.00
     },
@@ -36,6 +40,8 @@ export const stocks: Stock[] = [
         ticker: "MSFT",
         companyName: "Microsoft",
         shares: 10,
+        sector: "technology",
+        industry: "software",
         averageCost: 390.00,
         currentPrice: 425.00
     },
@@ -43,6 +49,8 @@ export const stocks: Stock[] = [
         ticker: "NVDA",
         companyName: "NVIDIA",
         shares: 15,
+        sector: "technology",
+        industry: "semiconductors",
         averageCost: 110.00,
         currentPrice: 145.00
     },
@@ -50,6 +58,8 @@ export const stocks: Stock[] = [
         ticker: "GOOGL",
         companyName: "Alphabet Inc.",
         shares: 12,
+        sector: "communication services",
+        industry: "interactive media",
         averageCost: 165.00,
         currentPrice: 175.00
     },
@@ -57,6 +67,8 @@ export const stocks: Stock[] = [
         ticker: "AMZN",
         companyName: "Amazon",
         shares: 8,
+        sector: "consumer discretionary",
+        industry: "broadline retail",
         averageCost: 180,
         currentPrice: 195
     },
@@ -64,6 +76,8 @@ export const stocks: Stock[] = [
         ticker: "TSLA",
         companyName: "Tesla",
         shares: 6,
+        sector: "consumer discretionary",
+        industry: "automobiles",
         averageCost: 250,
         currentPrice: 230
     },
@@ -71,6 +85,8 @@ export const stocks: Stock[] = [
         ticker: "META",
         companyName: "Meta Platforms",
         shares: 5,
+        sector: "communication services",
+        industry: "interactive media",
         averageCost: 500,
         currentPrice: 620
     },
@@ -78,6 +94,8 @@ export const stocks: Stock[] = [
         ticker: "JPM",
         companyName: "JPMorgan Chase",
         shares: 10,
+        sector: "financials",
+        industry: "banks",
         averageCost: 220,
         currentPrice: 245
     },
@@ -85,6 +103,8 @@ export const stocks: Stock[] = [
         ticker: "COST",
         companyName: "Costco",
         shares: 3,
+        sector: "consumer staples",
+        industry: "consumer defensive retail",
         averageCost: 900,
         currentPrice: 950
     },
@@ -92,6 +112,8 @@ export const stocks: Stock[] = [
         ticker: "AMD",
         companyName: "Advanced Micro Devices",
         shares: 12,
+        sector: "technology",
+        industry: "semiconductors",
         averageCost: 150,
         currentPrice: 165
     },
@@ -99,6 +121,8 @@ export const stocks: Stock[] = [
         ticker: "NFLX",
         companyName: "Netflix",
         shares: 4,
+        sector: "communication services",
+        industry: "entertainment",
         averageCost: 700,
         currentPrice: 680
     },
@@ -106,6 +130,8 @@ export const stocks: Stock[] = [
         ticker: "DIS",
         companyName: "Walt Disney",
         shares: 15,
+        sector: "communication services",
+        industry: "entertainment",
         averageCost: 100,
         currentPrice: 112
     }

@@ -6,6 +6,8 @@ export interface Stock {
     ticker: string;
     companyName: string;
     shares: number;
+    sector: string;
+    industry: string;
     averageCost: number;
     currentPrice: number;
 }
