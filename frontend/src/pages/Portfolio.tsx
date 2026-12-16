@@ -11,6 +11,7 @@ import {
     stocks,
     stockPriceHistory
 } from "../data/mockData";
+import { ShoppingCartPlus, Tag } from "lucide-react";
 
 /**
  * Portfolio page
@@ -50,13 +51,21 @@ function Portfolio() {
                     <p>Manage and monitor your investments.</p>
                 </div>
 
-                <div>
-                    <button>
-                        <p>BUY</p>
+                <div className="portfolio-actions">
+                    <button
+                        className="buy-button"
+                        title="Buy new stocks."
+                    >
+                        <ShoppingCartPlus size={16}/>
+                        <span>BUY</span>
                     </button>
 
-                    <button>
-                        <p>SELL</p>
+                    <button
+                        className="sell-button"
+                        title="Sell owned stocks."
+                    >
+                        <Tag size={16}/>
+                        <span>SELL</span>
                     </button>
                 </div>
             </div>
@@ -110,10 +119,7 @@ function Portfolio() {
                 </div>
 
             </div>
-            {/* Search Bar */}
-
-
-
+            
             {/* Detailed Holdings List */}
             <div>
                 <PositionsTable

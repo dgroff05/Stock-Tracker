@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Stock } from "../types";
-import { ArrowUpDown, TrendingUp, TrendingDown, Letters } from "lucide-react";
+import { ArrowUpDown, TrendingUp, TrendingDown, Letters, Search } from "lucide-react";
 import { calculatePercentageReturn, calculateMarketValue, calculateUnrealizedGainLoss } from "../utils/stockCalculations";
 
 
@@ -34,6 +34,9 @@ function PositionsTable({
     const [sortColumn, setSortColumn] = useState<SortColumn>("marketValue");
     const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
 
+    // create state for the search field
+    const [searchQuery, setSearchQuery] = useState("");
+
     // handles changing the 
     function handleSort(column: SortColumn) {
 
@@ -53,13 +56,26 @@ function PositionsTable({
         setCurrentPage(1);
     }
 
+    // Query for stock based on ticker or company name
+    const filteredStocks = stocks.filter((stock) => {
+        const query = searchQuery.toLowerCase().trim();
+    
+        return (
+            stock.ticker.toLowerCase().includes(query) ||
+            stock.companyName.toLowerCase().includes(query)
+        );
+    });
+
+
     /**
      * Sort holdings based on the given column.
      *
      * We create a copy first because JavaScript's sort()
      * modifies the original array.
+     * 
+     * Sorts on filtered stocks to allow sorting after a search
      */
-    const sortedStocks = [...stocks].sort((a, b) => {
+    const sortedStocks = [...filteredStocks].sort((a, b) => {
 
         let comparison = 0;
     
@@ -112,12 +128,32 @@ function PositionsTable({
 
     return (
         <div className="positions-table-card">
+            
+            {/* Table Header */}
+            <div className="positions-table-header">
+                <div>
+                    <h3>Your Positions</h3>
+                    <p>Sort by column value with ascending or descending order or search for a specific ticker or company name.</p>
+                </div>
+
+                { /* Search Bar */}
+                <div className="positions-search">
+                    <Search size={16} />
+
+                    <input
+                        type="text"
+                        placeholder="Search by ticker or company..."
+                        value={searchQuery}
+                        onChange={(e) => {
+                            setSearchQuery(e.target.value);
+                            setCurrentPage(1);
+                        }}
+                    />
+                </div>
+            </div>
 
             {/* Component Heading */}
             <div>
-                <h3>Your Positions</h3>
-                <p>Ranked by percentage return.</p>
-
                 <span className="holdings-count">
                     {stocks.length} Positions
                 </span>
@@ -192,103 +228,102 @@ function PositionsTable({
 
             {/* Display each stock */}
             <div className="holdings-list">
+                {sortedStocks.length === 0 ? (
+                    <div className="empty-table-message">
+                        No stocks found.
+                    </div>
+                ) : (
+                    <div>
+                        {displayedStocks.map((stock) => {
 
-                {displayedStocks.map((stock) => {
+                            // Calculate this stock's return.
+                            const stockReturn = calculatePercentageReturn(stock);
 
-                    // Calculate this stock's return.
-                    const stockReturn = calculatePercentageReturn(stock);
+                            // Calculate market value
+                            const marketValue = calculateMarketValue(stock);
 
-                    // Calculate market value
-                    const marketValue = calculateMarketValue(stock);
+                            // Calculate unrealized gain/loss
+                            const gainLoss = calculateUnrealizedGainLoss(stock);
+                            // Boolean to determine positive or negative value
+                            const isGain = gainLoss >= 0;
 
-                    // Calculate unrealized gain/loss
-                    const gainLoss = calculateUnrealizedGainLoss(stock);
-                    // Boolean to determine positive or negative value
-                    const isGain = gainLoss >= 0;
+                            // Determine whether the stock has a positive return.
+                            const isPositive = stockReturn >= 0;
 
-                    // Determine whether the stock has a positive return.
-                    const isPositive = stockReturn >= 0;
+                            return (
+                                <div 
+                                    key={stock.ticker}
+                                    className="detailed-holding"
+                                >
+                                
+                                    {/* Stock identification */}
+                                    <div className="holding-stock-info">
+                                        <span className="holding-ticker">
+                                            {stock.ticker}
+                                        </span>
 
-                    return (
-                        <div 
-                            key={stock.ticker}
-                            className="detailed-holding"
-                        >
-                        
-                            {/* Stock identification */}
-                            <div className="holding-stock-info">
-                                <span className="holding-ticker">
-                                    {stock.ticker}
-                                </span>
+                                        <span className="holding-company">
+                                            {stock.companyName}
+                                        </span>
+                                    </div>
 
-                                <span className="holding-company">
-                                    {stock.companyName}
-                                </span>
-                            </div>
+                                    {/* Amount of shares */}
+                                    <div className="holding-shares">
+                                        <span>
+                                            {stock.shares}
+                                        </span>
+                                    </div>
 
-                              {/* Amount of shares */}
-                              <div className="holding-shares">
-                                <span>
-                                    {stock.shares}
-                                </span>
-                            </div>
+                                    {/* Average Cost */}
+                                    <div>
+                                        <span>
+                                            ${stock.averageCost.toFixed(2)}
+                                        </span>
+                                    </div>
 
-                            {/* Average Cost */}
-                            <div>
-                                <span>
-                                    ${stock.averageCost.toFixed(2)}
-                                </span>
-                            </div>
+                                    {/* Current Price */}
+                                    <div>
+                                        <span>
+                                            ${stock.currentPrice.toFixed(2)}
+                                        </span>
+                                    </div>
 
-                            {/* Current Price */}
-                            <div>
-                                <span>
-                                    ${stock.currentPrice.toFixed(2)}
-                                </span>
-                            </div>
+                                    {/* Market Value */}
+                                    <div>
+                                        <span>
+                                            ${marketValue.toFixed(2)}
+                                        </span>
+                                    </div>
 
-                            {/* Market Value */}
-                            <div>
-                                <span>
-                                    ${marketValue.toFixed(2)}
-                                </span>
-                            </div>
+                                    {/* Gain/Loss */}
+                                    <div className={isGain ? "positive" : "negative"}>
+                                        <span>
+                                            {isGain ? "+" : "-"}
+                                            ${Math.abs(gainLoss).toFixed(2)}
+                                        </span>
+                                    </div>
 
-                            {/* Gain/Loss */}
-                            <div className={isGain ? "positive" : "negative"}>
-                                <span>
-                                    {isGain ? "+" : "-"}
-                                    ${Math.abs(gainLoss).toFixed(2)}
-                                </span>
-                            </div>
+                                    {/* Performance information */}
+                                    <div className="holding-performance">
 
-                            {/* Performance information */}
-                            <div className="holding-performance">
+                                        {isPositive ? (
+                                            <TrendingUp size={16} />
+                                        ) : (
+                                            <TrendingDown size={16} />
+                                        )}
 
-                                {isPositive ? (
-                                    <TrendingUp size={16} />
-                                ) : (
-                                    <TrendingDown size={16} />
-                                )}
+                                        <span className={isPositive ? "positive" : "negative"}>
+                                            {isPositive ? "+" : ""}
+                                            {stockReturn.toFixed(2)}%
+                                        </span>
 
-                                <span className={isPositive ? "positive" : "negative"}>
-                                    {isPositive ? "+" : ""}
-                                    {stockReturn.toFixed(2)}%
-                                </span>
+                                    </div>
 
-                            </div>
-
-                        </div>
-                    );
-                })}
-
-                {/* Display a message when there are no holdings. */}
-                {stocks.length === 0 && (
-                    <p className="empty-holdings">
-                        You don't have any holdings yet.
-                    </p>
+                                </div>
+                            );
+                        })}
+                    </div>
                 )}
-
             </div>
             
             {/* Pagination controls */}

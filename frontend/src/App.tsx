@@ -15,6 +15,8 @@ function App() {
     return (
         <div className="app-layout">
 
+            <title>Stock Tracker</title>
+
             <Sidebar
                 collapsed={collapsed}
                 onToggle={() => setCollapsed(!collapsed)}
