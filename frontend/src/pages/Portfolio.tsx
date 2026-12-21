@@ -9,7 +9,7 @@ import PositionsTable from "../components/PositionsTable";
 
 import {
     stocks,
-    stockPriceHistory
+    stockHistory
 } from "../data/mockData";
 import { ShoppingCartPlus, Tag } from "lucide-react";
 
@@ -38,7 +38,7 @@ function Portfolio() {
      * undefined if historical data is unavailable.
      */
     const selectedPriceHistory =
-        stockPriceHistory[selectedTicker] || [];
+        stockHistory[selectedTicker] || [];
 
     return (
         <div className="portfolio-page">

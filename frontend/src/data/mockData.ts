@@ -1,31 +1,54 @@
+
 /**
- * Create sample data to use for testing during frontend development.
- * Will be replaced later with working backend data.
+ * Sample data for frontend development.
+ * This data will eventually be replaced with backend data.
  */
 
-import type {Stock, StockPricePoint, Transaction, PortfolioSummary} from "../types";
+import type {
+    Stock,
+    HistoricalStockPoint,
+    Transaction,
+    PortfolioSummary
+} from "../types";
 
-// sample portfolio summary
-export const portfolioSummary: PortfolioSummary = {
-    portfolioValue: 24850.00,
-    totalInvested: 23600.00,
-    gainLoss: 1250.00,
-    gainLossPercentage: 5.30,
-    positions: 8
+/**
+ * Demo account information.
+ */
+export const demoAccount = {
+    name: "Demo Investor",
+    accountType: "Individual",
+    currency: "USD",
+    historyStartDate: "2026-12-01",
+    historyEndDate: "2026-12-13"
 };
 
-// sample portfolio
-export const portfolio: PortfolioSummary = {
-    portfolioValue: 24850.00,
-    totalInvested: 23600.00,
-    gainLoss: 1250.00,
-    gainLossPercentage: 5.3,
-    positions: 8
-}
+/**
+ * Opening portfolio holdings.
+ * Represents shares owned as of November 30, 2026.
+ */
+export const openingHoldings = [
+    { ticker: "AAPL", shares: 15 },
+    { ticker: "MSFT", shares: 8 },
+    { ticker: "NVDA", shares: 18 },
+    { ticker: "GOOGL", shares: 12 },
+    { ticker: "AMZN", shares: 8 },
+    { ticker: "TSLA", shares: 6 },
+    { ticker: "META", shares: 5 },
+    { ticker: "JPM", shares: 10 },
+    { ticker: "COST", shares: 3 },
+    { ticker: "AMD", shares: 12 },
+    { ticker: "NFLX", shares: 4 },
+    { ticker: "DIS", shares: 15 }
+];
 
-// sample array of Stocks
+/**
+ * Opening cash balance as of November 30, 2026.
+ */
+export const openingCashBalance = 5000;
 
-// sample array of Stocks
+/**
+ * Current stock positions.
+ */
 export const stocks: Stock[] = [
     {
         ticker: "AAPL",
@@ -69,8 +92,8 @@ export const stocks: Stock[] = [
         shares: 8,
         sector: "consumer discretionary",
         industry: "broadline retail",
-        averageCost: 180,
-        currentPrice: 195
+        averageCost: 180.00,
+        currentPrice: 195.00
     },
     {
         ticker: "TSLA",
@@ -78,8 +101,8 @@ export const stocks: Stock[] = [
         shares: 6,
         sector: "consumer discretionary",
         industry: "automobiles",
-        averageCost: 250,
-        currentPrice: 230
+        averageCost: 250.00,
+        currentPrice: 230.00
     },
     {
         ticker: "META",
@@ -87,8 +110,8 @@ export const stocks: Stock[] = [
         shares: 5,
         sector: "communication services",
         industry: "interactive media",
-        averageCost: 500,
-        currentPrice: 620
+        averageCost: 500.00,
+        currentPrice: 620.00
     },
     {
         ticker: "JPM",
@@ -96,8 +119,8 @@ export const stocks: Stock[] = [
         shares: 10,
         sector: "financials",
         industry: "banks",
-        averageCost: 220,
-        currentPrice: 245
+        averageCost: 220.00,
+        currentPrice: 245.00
     },
     {
         ticker: "COST",
@@ -105,8 +128,8 @@ export const stocks: Stock[] = [
         shares: 3,
         sector: "consumer staples",
         industry: "consumer defensive retail",
-        averageCost: 900,
-        currentPrice: 950
+        averageCost: 900.00,
+        currentPrice: 950.00
     },
     {
         ticker: "AMD",
@@ -114,8 +137,8 @@ export const stocks: Stock[] = [
         shares: 12,
         sector: "technology",
         industry: "semiconductors",
-        averageCost: 150,
-        currentPrice: 165
+        averageCost: 150.00,
+        currentPrice: 165.00
     },
     {
         ticker: "NFLX",
@@ -123,8 +146,8 @@ export const stocks: Stock[] = [
         shares: 4,
         sector: "communication services",
         industry: "entertainment",
-        averageCost: 700,
-        currentPrice: 680
+        averageCost: 700.00,
+        currentPrice: 680.00
     },
     {
         ticker: "DIS",
@@ -132,144 +155,23 @@ export const stocks: Stock[] = [
         shares: 15,
         sector: "communication services",
         industry: "entertainment",
-        averageCost: 100,
-        currentPrice: 112
+        averageCost: 100.00,
+        currentPrice: 112.00
     }
 ];
 
 /**
- * Historical stock prices used by the Portfolio performance chart.
- *
- * The object is organized by ticker symbol.
- *
- * For example:
- * stockPriceHistory["AAPL"] returns Apple's historical price data.
- *
- * These values are fictional sample data for frontend development.
+ * Historical transactions, sorted chronologically.
+ * Transactions are reflected in end-of-day holdings.
  */
-export const stockPriceHistory: Record<string, StockPricePoint[]> = {
-    AAPL: [
-        { date: "Dec 1", price: 205 },
-        { date: "Dec 3", price: 208 },
-        { date: "Dec 5", price: 204 },
-        { date: "Dec 7", price: 211 },
-        { date: "Dec 9", price: 209 },
-        { date: "Dec 11", price: 213 },
-        { date: "Dec 13", price: 215 }
-    ],
-
-    MSFT: [
-        { date: "Dec 1", price: 405 },
-        { date: "Dec 3", price: 410 },
-        { date: "Dec 5", price: 408 },
-        { date: "Dec 7", price: 416 },
-        { date: "Dec 9", price: 419 },
-        { date: "Dec 11", price: 422 },
-        { date: "Dec 13", price: 425 }
-    ],
-
-    NVDA: [
-        { date: "Dec 1", price: 125 },
-        { date: "Dec 3", price: 128 },
-        { date: "Dec 5", price: 130 },
-        { date: "Dec 7", price: 127 },
-        { date: "Dec 9", price: 138 },
-        { date: "Dec 11", price: 141 },
-        { date: "Dec 13", price: 145 }
-    ],
-
-    GOOGL: [
-        { date: "Dec 1", price: 168 },
-        { date: "Dec 3", price: 170 },
-        { date: "Dec 5", price: 169 },
-        { date: "Dec 7", price: 172 },
-        { date: "Dec 9", price: 173 },
-        { date: "Dec 11", price: 174 },
-        { date: "Dec 13", price: 175 }
-    ],
-    AMZN: [
-        { date: "Dec 1", price: 185 },
-        { date: "Dec 3", price: 187 },
-        { date: "Dec 5", price: 184 },
-        { date: "Dec 7", price: 190 },
-        { date: "Dec 9", price: 192 },
-        { date: "Dec 11", price: 193 },
-        { date: "Dec 13", price: 195 }
-    ],
-    TSLA: [
-        { date: "Dec 1", price: 265 },
-        { date: "Dec 3", price: 260 },
-        { date: "Dec 5", price: 255 },
-        { date: "Dec 7", price: 248 },
-        { date: "Dec 9", price: 245 },
-        { date: "Dec 11", price: 238 },
-        { date: "Dec 13", price: 230 }
-    ],
-    META: [
-        { date: "Dec 1", price: 570 },
-        { date: "Dec 3", price: 580 },
-        { date: "Dec 5", price: 575 },
-        { date: "Dec 7", price: 590 },
-        { date: "Dec 9", price: 600 },
-        { date: "Dec 11", price: 610 },
-        { date: "Dec 13", price: 620 }
-    ],
-    JPM: [
-        { date: "Dec 1", price: 232 },
-        { date: "Dec 3", price: 235 },
-        { date: "Dec 5", price: 231 },
-        { date: "Dec 7", price: 238 },
-        { date: "Dec 9", price: 240 },
-        { date: "Dec 11", price: 243 },
-        { date: "Dec 13", price: 245 }
-    ],
-    COST: [
-        { date: "Dec 1", price: 920 },
-        { date: "Dec 3", price: 925 },
-        { date: "Dec 5", price: 918 },
-        { date: "Dec 7", price: 930 },
-        { date: "Dec 9", price: 940 },
-        { date: "Dec 11", price: 945 },
-        { date: "Dec 13", price: 950 }
-    ],
-    AMD: [
-        { date: "Dec 1", price: 155 },
-        { date: "Dec 3", price: 152 },
-        { date: "Dec 5", price: 157 },
-        { date: "Dec 7", price: 160 },
-        { date: "Dec 9", price: 158 },
-        { date: "Dec 11", price: 162 },
-        { date: "Dec 13", price: 165 }
-    ],
-    NFLX: [
-        { date: "Dec 1", price: 720 },
-        { date: "Dec 3", price: 715 },
-        { date: "Dec 5", price: 710 },
-        { date: "Dec 7", price: 705 },
-        { date: "Dec 9", price: 695 },
-        { date: "Dec 11", price: 690 },
-        { date: "Dec 13", price: 680 }
-    ],
-    DIS: [
-        { date: "Dec 1", price: 104 },
-        { date: "Dec 3", price: 105 },
-        { date: "Dec 5", price: 103 },
-        { date: "Dec 7", price: 107 },
-        { date: "Dec 9", price: 109 },
-        { date: "Dec 11", price: 110 },
-        { date: "Dec 13", price: 112 }
-    ]
-};
-
-// sample array of transactions
 export const transactions: Transaction[] = [
     {
         id: 1,
-        ticker: "AAPL",
-        type: "BUY",
-        shares: 5,
-        price: 190.00,
-        date: "2026-12-10"
+        ticker: "NVDA",
+        type: "SELL",
+        shares: 3,
+        price: 145.00,
+        date: "2026-12-08"
     },
     {
         id: 2,
@@ -281,20 +183,190 @@ export const transactions: Transaction[] = [
     },
     {
         id: 3,
-        ticker: "NVDA",
-        type: "SELL",
-        shares: 3,
-        price: 145.00,
-        date: "2026-12-08"
+        ticker: "AAPL",
+        type: "BUY",
+        shares: 5,
+        price: 190.00,
+        date: "2026-12-10"
     }
 ];
 
+/**
+ * Historical stock prices.
+ * Values are fictional and used for frontend development.
+ */
+type HistoricalPrice = Pick<HistoricalStockPoint, "date" | "price">;
+
+const historicalPrices: Record<string, HistoricalPrice[]> = {
+    AAPL: [
+        { date: "2026-12-01", price: 205 },
+        { date: "2026-12-03", price: 208 },
+        { date: "2026-12-05", price: 204 },
+        { date: "2026-12-07", price: 211 },
+        { date: "2026-12-09", price: 209 },
+        { date: "2026-12-11", price: 213 },
+        { date: "2026-12-13", price: 215 }
+    ],
+    MSFT: [
+        { date: "2026-12-01", price: 405 },
+        { date: "2026-12-03", price: 410 },
+        { date: "2026-12-05", price: 408 },
+        { date: "2026-12-07", price: 416 },
+        { date: "2026-12-09", price: 419 },
+        { date: "2026-12-11", price: 422 },
+        { date: "2026-12-13", price: 425 }
+    ],
+    NVDA: [
+        { date: "2026-12-01", price: 125 },
+        { date: "2026-12-03", price: 128 },
+        { date: "2026-12-05", price: 130 },
+        { date: "2026-12-07", price: 127 },
+        { date: "2026-12-09", price: 138 },
+        { date: "2026-12-11", price: 141 },
+        { date: "2026-12-13", price: 145 }
+    ],
+    GOOGL: [
+        { date: "2026-12-01", price: 168 },
+        { date: "2026-12-03", price: 170 },
+        { date: "2026-12-05", price: 169 },
+        { date: "2026-12-07", price: 172 },
+        { date: "2026-12-09", price: 173 },
+        { date: "2026-12-11", price: 174 },
+        { date: "2026-12-13", price: 175 }
+    ],
+    AMZN: [
+        { date: "2026-12-01", price: 185 },
+        { date: "2026-12-03", price: 187 },
+        { date: "2026-12-05", price: 184 },
+        { date: "2026-12-07", price: 190 },
+        { date: "2026-12-09", price: 192 },
+        { date: "2026-12-11", price: 193 },
+        { date: "2026-12-13", price: 195 }
+    ],
+    TSLA: [
+        { date: "2026-12-01", price: 265 },
+        { date: "2026-12-03", price: 260 },
+        { date: "2026-12-05", price: 255 },
+        { date: "2026-12-07", price: 248 },
+        { date: "2026-12-09", price: 245 },
+        { date: "2026-12-11", price: 238 },
+        { date: "2026-12-13", price: 230 }
+    ],
+    META: [
+        { date: "2026-12-01", price: 570 },
+        { date: "2026-12-03", price: 580 },
+        { date: "2026-12-05", price: 575 },
+        { date: "2026-12-07", price: 590 },
+        { date: "2026-12-09", price: 600 },
+        { date: "2026-12-11", price: 610 },
+        { date: "2026-12-13", price: 620 }
+    ],
+    JPM: [
+        { date: "2026-12-01", price: 232 },
+        { date: "2026-12-03", price: 235 },
+        { date: "2026-12-05", price: 231 },
+        { date: "2026-12-07", price: 238 },
+        { date: "2026-12-09", price: 240 },
+        { date: "2026-12-11", price: 243 },
+        { date: "2026-12-13", price: 245 }
+    ],
+    COST: [
+        { date: "2026-12-01", price: 920 },
+        { date: "2026-12-03", price: 925 },
+        { date: "2026-12-05", price: 918 },
+        { date: "2026-12-07", price: 930 },
+        { date: "2026-12-09", price: 940 },
+        { date: "2026-12-11", price: 945 },
+        { date: "2026-12-13", price: 950 }
+    ],
+    AMD: [
+        { date: "2026-12-01", price: 155 },
+        { date: "2026-12-03", price: 152 },
+        { date: "2026-12-05", price: 157 },
+        { date: "2026-12-07", price: 160 },
+        { date: "2026-12-09", price: 158 },
+        { date: "2026-12-11", price: 162 },
+        { date: "2026-12-13", price: 165 }
+    ],
+    NFLX: [
+        { date: "2026-12-01", price: 720 },
+        { date: "2026-12-03", price: 715 },
+        { date: "2026-12-05", price: 710 },
+        { date: "2026-12-07", price: 705 },
+        { date: "2026-12-09", price: 695 },
+        { date: "2026-12-11", price: 690 },
+        { date: "2026-12-13", price: 680 }
+    ],
+    DIS: [
+        { date: "2026-12-01", price: 104 },
+        { date: "2026-12-03", price: 105 },
+        { date: "2026-12-05", price: 103 },
+        { date: "2026-12-07", price: 107 },
+        { date: "2026-12-09", price: 109 },
+        { date: "2026-12-11", price: 110 },
+        { date: "2026-12-13", price: 112 }
+    ]
+};
+
+/**
+ * Combined historical stock data.
+ * Each point contains the stock price and shares owned on that date.
+ */
+export const stockHistory: Record<string, HistoricalStockPoint[]> =
+    Object.fromEntries(
+        Object.entries(historicalPrices).map(([ticker, pricePoints]) => {
+            const openingShares = openingHoldings.find(
+                holding => holding.ticker === ticker
+            )?.shares ?? 0;
+
+            const history = pricePoints.map(({ date, price }) => {
+                const shares = transactions
+                    .filter(transaction =>
+                        transaction.ticker === ticker &&
+                        transaction.date <= date
+                    )
+                    .reduce((total, transaction) => {
+                        return total + (
+                            transaction.type === "BUY"
+                                ? transaction.shares
+                                : -transaction.shares
+                        );
+                    }, openingShares);
+
+                return { date, price, shares };
+            });
+
+            return [ticker, history];
+        })
+    );
+
+/**
+ * Sample portfolio summary.
+ *
+ * These values are temporary and will eventually be calculated
+ * from the current positions and cash balance.
+ */
+export const portfolioSummary: PortfolioSummary = {
+    portfolioValue: 30545.00,
+    totalInvested: 23600.00,
+    gainLoss: 6945.00,
+    gainLossPercentage: 29.43,
+    positions: stocks.length
+};
+
+// Temporary compatibility alias.
+export const portfolio = portfolioSummary;
+
+/**
+ * Temporary portfolio performance data.
+ * Will eventually be derived from historical portfolio values.
+ */
 export const performanceData = [
-    { date: "Dec 1", value: 22100 },
-    { date: "Dec 3", value: 22500 },
-    { date: "Dec 5", value: 22250 },
-    { date: "Dec 7", value: 23000 },
-    { date: "Dec 9", value: 23400 },
-    { date: "Dec 11", value: 23900 },
-    { date: "Dec 13", value: 24850 }
+    { date: "2026-12-01", value: 22100 },
+    { date: "2026-12-03", value: 22500 },
+    { date: "2026-12-05", value: 22250 },
+    { date: "2026-12-07", value: 23000 },
+    { date: "2026-12-09", value: 23400 },
+    { date: "2026-12-11", value: 23900 },
+    { date: "2026-12-13", value: 24850 }
 ];

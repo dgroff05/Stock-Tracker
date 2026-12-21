@@ -8,7 +8,7 @@ import {
 } from "recharts";
 
 import type { Stock } from "../types";
-import { calculateMarketValue } from "../utils/stockCalculations";
+import { calculateSectorAllocation } from "../utils/stockCalculations";
 
 /**
  * Information required by the allocation chart.
@@ -17,38 +17,6 @@ interface SectorAllocationProps {
     stocks: Stock[];
 }
 
-// Create new Sector type to help store data
-interface Sector {
-    type: string;
-    marketValue: number;
-}
-
-// Finds all possible sectors from the users portfolio and adds up their market value
-function getAllocationData(stocks: Stock[]): Sector[] {
-    const sectorMap = new Map<string, number>();
-
-    stocks.forEach(stock => {
-        const sector = stock.sector;
-        const marketValue = calculateMarketValue(stock);
-
-        // Check whether this sector already exists.
-        if (sectorMap.has(sector)) {
-            sectorMap.set(
-                sector,
-                sectorMap.get(sector)! + marketValue
-            );
-        } else {
-            // Add a new sector.
-            sectorMap.set(sector, marketValue);
-        }
-    });
-
-    // Convert the Map into the array format Recharts expects.
-    return Array.from(sectorMap, ([type, marketValue]) => ({
-        type,
-        marketValue
-    }));
-}
 
 // Makes sector keys more user friendly instead of all lowercase
 function formatSectorName(sector: string): string {
@@ -86,7 +54,7 @@ function SectorAllocation({
 }: SectorAllocationProps) {
 
     // Gets the data needed for the pie chart
-    const sectors = getAllocationData(stocks);
+    const sectors = (calculateSectorAllocation(stocks));
 
     // Calculate the total market value of all sectors.
     const totalValue = sectors.reduce(
