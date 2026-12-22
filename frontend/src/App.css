@@ -1113,3 +1113,58 @@ tbody tr:last-child td {
   align-items: center;
   gap: 10px;
 }
+
+/* Historical Portfolio Chart and Drawdown Chart */
+
+.historical-chart {
+  margin-bottom: 24px;
+}
+
+.historical-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.historical-stats strong.positive {
+  color: var(--positive)
+}
+
+.historical-stats strong.negative {
+  color: var(--negative)
+}
+
+.historical-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: #192630;
+  border-radius: 8px;
+}
+
+.historical-stats span {
+  color: #AAB7C4;
+  font-size: 13px;
+}
+
+.historical-stats strong {
+  font-size: 22px;
+}
+
+.historical-chart-section {
+  margin-bottom: 28px;
+}
+
+.historical-chart-section h3 {
+  font-size: 15px;
+  margin-bottom: 12px;
+  color: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+  .historical-stats {
+      grid-template-columns: 1fr;
+  }
+}

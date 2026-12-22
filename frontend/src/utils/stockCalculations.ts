@@ -521,6 +521,30 @@ export function calculateHistoricalPortfolioEquity(
     return historicalEquity;
 }
 
+/**
+ * Calculates the drawdown of the portfolio at specific dates.
+ * @param historicalEquity Historical portfolio equity organized by date.
+ * @returns 
+ */
+export function calculateHistoricalDrawdowns(
+    historicalEquity: Map<string, number>
+): Map<string, number> {
+
+    const drawdowns = new Map<string, number>();
+    let peak = 0;
+
+    historicalEquity.forEach((value, date) => {
+        peak = Math.max(peak, value);
+
+        const drawdown = peak > 0
+            ? ((value - peak) / peak) * 100
+            : 0;
+
+        drawdowns.set(date, drawdown);
+    });
+
+    return drawdowns;
+}
 
 /** -------------------------------------
  * Risk Calculations
@@ -562,8 +586,7 @@ export function calculatePortfolioVolatility(
  * 
  * Tracks the highest value seen so far and compares each subsequent value against that peak.
  * 
- * @param stockHistory Historical price and share data organized by ticker.
- * @param dates List of dates to use in volatility calculation.  
+ * @param historicalEquity Historical portfolio equity organized by date.  
  * @returns the max drawdown
  */
 export function calculateMaximumDrawdown(

@@ -308,6 +308,7 @@ const historicalPrices: Record<string, HistoricalPrice[]> = {
     ]
 };
 
+
 /**
  * Combined historical stock data.
  * Each point contains the stock price and shares owned on that date.
