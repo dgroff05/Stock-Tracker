@@ -13,6 +13,7 @@ import {
     calculateHistoricalPortfolioEquity,
     calculatePortfolioReturn
 } from "../utils/stockCalculations";
+import RiskDiversification from "../components/RiskDiversification";
 
 function Analytics() {
 
@@ -42,10 +43,13 @@ function Analytics() {
                 gainLossPercentage={calculatePortfolioReturn(stocks)}
             />
 
+            {/* Risk and Diversification Stats */}
+            <RiskDiversification
+                stocks={stocks}
+            />
+
             {/* Sector Allocation */}
-            <div className="sector-allocation">
-                <SectorAllocation stocks={stocks} />
-            </div>
+            <SectorAllocation stocks={stocks} />
 
         </div>
     );
