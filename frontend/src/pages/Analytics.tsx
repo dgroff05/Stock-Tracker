@@ -46,6 +46,7 @@ function Analytics() {
             {/* Risk and Diversification Stats */}
             <RiskDiversification
                 stocks={stocks}
+                historicalEquity={historicalEquity}
             />
 
             {/* Sector Allocation */}

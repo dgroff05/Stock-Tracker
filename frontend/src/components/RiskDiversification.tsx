@@ -1,15 +1,17 @@
 
 import type { Stock } from "../types/index";
-import { calculateHerfindahlIndex, calculateLargestPositionPercentage, calculateTop5HoldingConcentration, numberOfSectors } from "../utils/stockCalculations";
+import { calculateHerfindahlIndex, calculateHistoricalPortfolioReturns, calculateLargestPositionPercentage, calculateMaximumDrawdown, calculatePortfolioVolatility, calculateTop5HoldingConcentration, numberOfSectors } from "../utils/stockCalculations";
 
 
 interface RiskDiversificationProps {
     stocks: Stock[];
+    historicalEquity: Map<string, number>;
 }
 
 
 function RiskDiversification({
-    stocks
+    stocks,
+    historicalEquity
 }: RiskDiversificationProps) {
     // Calculate all required statistic number
     // Gets the total number of unique sectors
@@ -20,6 +22,9 @@ function RiskDiversification({
 
     // Calculates a percentage of the portfolio made up by the 5 largests holdings
     const top5Holdings = calculateTop5HoldingConcentration(stocks);
+
+    // Calculate maximum drawdown
+    const maxDrawdown =  calculateMaximumDrawdown(historicalEquity);
 
     // Calculates the Herfindahl-Hirschman Index (HHI). Higher number means more concentrated
     // Then calculates a diversification based on the HHI
@@ -51,6 +56,39 @@ function RiskDiversification({
     
     const currentRating = diversificationRatings[diversificationIndex];
 
+    // Calculate portfolio volatility
+    const historicalReturns = calculateHistoricalPortfolioReturns(historicalEquity);
+    const volatility = calculatePortfolioVolatility(historicalReturns);
+    // Display scale: 0–1%
+    const volatilityPercentage = Math.min(
+        Math.max((volatility / 1) * 100, 0),
+        100
+    );
+    const volatilityIndex =
+    volatility < 0.33 ? 0 :
+    volatility <= 0.66 ? 1 : 2;
+
+    // Use similar arrays to store various output values and index them
+    const volatilityRatings = [
+        {
+            rating: "Low Volatility",
+            description: "Your portfolio has experienced relatively small fluctuations in value.",
+            className: "positive"
+        },
+        {
+            rating: "Moderate Volatility",
+            description: "Your portfolio has experienced moderate fluctuations in value.",
+            className: "warning"
+        },
+        {
+            rating: "High Volatility",
+            description: "Your portfolio has experienced relatively large fluctuations in value.",
+            className: "negative"
+        }
+    ];
+
+    const currentVolatilityRating = volatilityRatings[volatilityIndex];
+
     return (
         <div className="risk-diversification-card">
             {/* Heading */}
@@ -80,6 +118,15 @@ function RiskDiversification({
                     <strong>{top5Holdings.toFixed(2)}%</strong>
                     <p>Combined concentration</p>
                 </div>
+
+                {/* Maximum Drawdown */}
+                <div>
+                    <p>Maximum Historical Drawdown</p>
+                    <strong className="negative">
+                        -{maxDrawdown.toFixed(2)}%
+                    </strong>
+                    <p>Historical decline</p>
+                </div>
             </div>
 
             {/* Diversification Rating using herfindahl index */}
@@ -107,6 +154,31 @@ function RiskDiversification({
                     </div>
                 </div>
                 <p>{currentRating.description}</p>
+            </div>
+
+            {/* Volatility Rating */}
+            <div className="portfolio-volatility">
+                <h3 className={
+                        (volatilityIndex===2) ? "positive" : 
+                        (volatilityIndex===0) ? "negative" : "warning"
+                    }>
+                        {currentVolatilityRating.rating}
+                </h3>
+
+                <div className="volatility-scale">
+                    <div className="volatility-labels">
+                        <span>Lower Fluctuation</span>
+                        <span>Higher Fluctuation</span>
+                    </div>
+
+                    <div className="volatility-bar">
+                        <div
+                            className="volatility-indicator"
+                            style={{ width: `${volatilityPercentage}%` }}
+                        />
+                    </div>
+                </div>
+                <p>{currentVolatilityRating.description}</p>
             </div>
         </div>
     )
