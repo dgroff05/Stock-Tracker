@@ -5,8 +5,10 @@ import Topbar from "./components/Topbar";
 
 import Dashboard from "./pages/Dashboard";
 import Portfolio from "./pages/Portfolio";
+import Analytics from "./pages/Analytics";
 
-import "./App.css";
+// Import all  CSS styling under one file import
+import "../src/css/index.css";
 
 function App() {
     const [collapsed, setCollapsed] = useState(false);
@@ -32,6 +34,8 @@ function App() {
                         <Dashboard />
                     ) : activePage === "Portfolio" ? (
                         <Portfolio />
+                    ) : activePage === "Analytics" ? (
+                        <Analytics />
                     ) : (
                         <div className="coming-soon">
                             <h1>{activePage}</h1>

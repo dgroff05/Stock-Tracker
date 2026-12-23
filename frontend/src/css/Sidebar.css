@@ -1,0 +1,106 @@
+/* ==============================
+   Sidebar Tab
+============================== */
+
+.sidebar {
+    width: 245px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 22px 14px;
+    transition: width 0.2s ease;
+  }
+  
+  .sidebar.collapsed {
+    width: 76px;
+  }
+  
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 0 8px 30px;
+  }
+  
+  .brand-icon {
+    background: var(--accent);
+    color: var(--background);
+    border-radius: 9px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+  
+  .nav-section {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .nav-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    padding: 0 10px;
+    margin: 0 0 7px;
+  }
+  
+  .nav-item {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 10px;
+    border-radius: 7px;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  
+  .nav-item:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+  }
+  
+  .nav-item.active {
+    color: var(--accent);
+    background: #263743;
+    font-weight: 600;
+  }
+  
+  .collapsed .nav-item {
+    justify-content: center;
+  }
+  
+  .sidebar-toggle {
+    margin-top: auto;
+    align-self: flex-end;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 10px;
+  }
+  
+  .collapsed .sidebar-toggle {
+    align-self: center;
+  }
+  
+  .rotated {
+    transform: rotate(180deg);
+  }

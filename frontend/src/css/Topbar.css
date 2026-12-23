@@ -1,0 +1,69 @@
+/* ==============================
+   Topbar
+============================== */
+
+.topbar {
+    height: 72px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+  }
+  
+  .topbar-title h2 {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .icon-button {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 9px;
+    border-radius: 7px;
+  }
+  
+  .icon-button:hover {
+    color: var(--accent);
+    background: var(--surface);
+  }
+  
+  .profile-button {
+    background: #344A58;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+  }
+  
+  .page-content {
+    padding: 32px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  
+  .dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .page-heading h1 {
+    font-size: 25px;
+    margin: 0 0 7px;
+  }
+  
+  .page-heading p,
+  .section-header p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 0;
+  }

@@ -1,0 +1,26 @@
+/* 
+File to control all CSS file imports so we only have to import one file in App.tsx
+*/
+
+
+/* General Styling */
+@import "../App.css";
+@import "./Topbar.css";
+@import "./Sidebar.css";
+@import "./StatCard.css";
+
+/* Dashboard Styling */
+@import "./Dashboard.css";
+
+/* Portfolio Styling */
+@import "./Portfolio.css";
+@import "./HoldingList.css";
+@import "./StockPerformanceChart.css";
+@import "./PortfolioAllocation.css";
+@import "./PositionsTable.css";
+
+/* Analytics Styling */
+@import "./Analytics.css";
+@import "./HistoricalPortfolioChart.css";
+@import "./RiskDiversification.css";
+@import "./TradingActivity.css";
