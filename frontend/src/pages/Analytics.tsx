@@ -14,6 +14,7 @@ import {
     calculatePortfolioReturn
 } from "../utils/stockCalculations";
 import RiskDiversification from "../components/RiskDiversification";
+import TradingActivity from "../components/TradingActivity";
 
 function Analytics() {
 
@@ -51,6 +52,9 @@ function Analytics() {
 
             {/* Sector Allocation */}
             <SectorAllocation stocks={stocks} />
+
+            {/* Trading Activity */}
+            <TradingActivity transactions={transactions} />
 
         </div>
     );

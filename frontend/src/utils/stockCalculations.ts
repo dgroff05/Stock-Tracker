@@ -718,3 +718,45 @@ export function calculateMonthlyTradingActivity(
         .sort(([monthA], [monthB]) => monthA.localeCompare(monthB))
         .map(([, activity]) => activity);
 }
+
+/**
+ * Finds the biggest BUY transaction based on market value at sale/purchase time
+ * @param transactions list of user transactions
+ * @returns a transaction list of the biggest buys
+ */
+export function getBiggestBuy(transactions: Transaction[]) {
+    return transactions
+        .filter(transaction => transaction.type === "BUY")
+        .reduce<Transaction | null>((biggest, current) => {
+            if (
+                biggest === null ||
+                current.shares * current.price >
+                biggest.shares * biggest.price
+            ) {
+                return current;
+            }
+
+            return biggest;
+        }, null);
+}
+
+/**
+ * Finds the biggest SELL transaction based on market value at sale/purchase time
+ * @param transactions list of user transactions
+ * @returns a transaction list of the biggest sales
+ */
+export function getBiggestSell(transactions: Transaction[]) {
+    return transactions
+        .filter(transaction => transaction.type === "SELL")
+        .reduce<Transaction | null>((biggest, current) => {
+            if (
+                biggest === null ||
+                current.shares * current.price <
+                biggest.shares * biggest.price
+            ) {
+                return current;
+            }
+
+            return biggest;
+        }, null);
+}

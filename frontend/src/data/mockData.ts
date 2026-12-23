@@ -164,31 +164,57 @@ export const stocks: Stock[] = [
  * Historical transactions, sorted chronologically.
  * Transactions are reflected in end-of-day holdings.
  */
+/**
+ * Historical transactions, sorted chronologically.
+ * Transactions are reflected in end-of-day holdings.
+ */
 export const transactions: Transaction[] = [
-    {
-        id: 1,
-        ticker: "NVDA",
-        type: "SELL",
-        shares: 3,
-        price: 145.00,
-        date: "2026-12-08"
-    },
-    {
-        id: 2,
-        ticker: "MSFT",
-        type: "BUY",
-        shares: 2,
-        price: 410.00,
-        date: "2026-12-09"
-    },
-    {
-        id: 3,
-        ticker: "AAPL",
-        type: "BUY",
-        shares: 5,
-        price: 190.00,
-        date: "2026-12-10"
-    }
+    // December 2
+    { id: 1, ticker: "AAPL", type: "BUY", shares: 3, price: 207.00, date: "2026-12-02" },
+
+    // December 3
+    { id: 2, ticker: "MSFT", type: "BUY", shares: 4, price: 410.00, date: "2026-12-03" },
+    { id: 3, ticker: "TSLA", type: "BUY", shares: 2, price: 262.00, date: "2026-12-03" },
+
+    // December 4
+    { id: 4, ticker: "NVDA", type: "BUY", shares: 2, price: 129.00, date: "2026-12-04" },
+    { id: 5, ticker: "AMZN", type: "BUY", shares: 4, price: 186.00, date: "2026-12-04" },
+
+    // December 5
+    { id: 6, ticker: "META", type: "BUY", shares: 2, price: 575.00, date: "2026-12-05" },
+    { id: 7, ticker: "JPM", type: "BUY", shares: 3, price: 231.00, date: "2026-12-05" },
+
+    // December 6
+    { id: 8, ticker: "AMD", type: "BUY", shares: 4, price: 157.00, date: "2026-12-06" },
+    { id: 9, ticker: "NFLX", type: "BUY", shares: 2, price: 710.00, date: "2026-12-06" },
+
+    // December 7
+    { id: 10, ticker: "DIS", type: "BUY", shares: 5, price: 107.00, date: "2026-12-07" },
+    { id: 11, ticker: "AAPL", type: "SELL", shares: 3, price: 211.00, date: "2026-12-07" },
+
+    // December 8
+    { id: 12, ticker: "MSFT", type: "SELL", shares: 4, price: 416.00, date: "2026-12-08" },
+    { id: 13, ticker: "TSLA", type: "SELL", shares: 2, price: 245.00, date: "2026-12-08" },
+    { id: 14, ticker: "NVDA", type: "SELL", shares: 3, price: 135.00, date: "2026-12-08" },
+
+    // December 9
+    { id: 15, ticker: "NVDA", type: "SELL", shares: 2, price: 138.00, date: "2026-12-09" },
+    { id: 16, ticker: "AMZN", type: "SELL", shares: 4, price: 192.00, date: "2026-12-09" },
+    { id: 17, ticker: "MSFT", type: "BUY", shares: 2, price: 410.00, date: "2026-12-09" },
+
+    // December 10
+    { id: 18, ticker: "META", type: "SELL", shares: 2, price: 600.00, date: "2026-12-10" },
+    { id: 19, ticker: "JPM", type: "SELL", shares: 3, price: 240.00, date: "2026-12-10" },
+    { id: 20, ticker: "AAPL", type: "BUY", shares: 5, price: 190.00, date: "2026-12-10" },
+
+    // December 11
+    { id: 21, ticker: "AMD", type: "SELL", shares: 4, price: 162.00, date: "2026-12-11" },
+
+    // December 12
+    { id: 22, ticker: "NFLX", type: "SELL", shares: 2, price: 690.00, date: "2026-12-12" },
+
+    // December 13
+    { id: 23, ticker: "DIS", type: "SELL", shares: 5, price: 112.00, date: "2026-12-13" }
 ];
 
 /**

@@ -1,0 +1,70 @@
+.trading-activity-card {
+    background-color: #192630;
+    border: 1px solid #263743;
+    border-radius: 12px;
+    padding: 24px;
+    width: 100%;
+  }
+  
+  .transaction-activity-heading {
+    margin-bottom: 20px;
+  }
+  
+  .transaction-activity-heading h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .transaction-activity-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  
+  .transaction-activity-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .transaction-activity-stats p {
+    color: #AAB7C4;
+    font-size: 13px;
+    margin: 0;
+  }
+  
+  .transaction-activity-stats strong {
+    font-size: 24px;
+    font-weight: 600;
+    color: #F5F7FA;
+    white-space: nowrap;
+  }
+
+  .transaction-activity-stats strong.negative {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--negative);
+    white-space: nowrap;
+  }
+
+  .transaction-activity-stats strong.positive {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--positive);
+    white-space: nowrap;
+  }
+
+  .largest-buy-sell {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.biggest-transaction-card {
+    background: #1c2933;
+    border: 1px solid #293640;
+    border-radius: 12px;
+    padding: 20px;
+}

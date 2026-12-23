@@ -159,8 +159,8 @@ function RiskDiversification({
             {/* Volatility Rating */}
             <div className="portfolio-volatility">
                 <h3 className={
-                        (volatilityIndex===2) ? "positive" : 
-                        (volatilityIndex===0) ? "negative" : "warning"
+                        (volatilityIndex===2) ? "negative" : 
+                        (volatilityIndex===0) ? "positive" : "warning"
                     }>
                         {currentVolatilityRating.rating}
                 </h3>

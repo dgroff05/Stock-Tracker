@@ -23,5 +23,4 @@ File to control all CSS file imports so we only have to import one file in App.t
 @import "./Analytics.css";
 @import "./HistoricalPortfolioChart.css";
 @import "./RiskDiversification.css";
-
-
+@import "./TradingActivity.css";
