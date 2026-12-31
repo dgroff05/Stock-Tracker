@@ -1,0 +1,89 @@
+
+.market-overview-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 22px 24px;
+
+    background:  #192630;
+    border: 1px solid #263743;
+    border-radius: 12px;
+}
+
+.market-overview-card h3 {
+    margin: 0 0 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Index layout */
+.market-overview-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+}
+
+/* Individual index */
+.market-index {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 24px;
+}
+
+.market-index:first-child {
+    padding-left: 0;
+}
+
+.market-index:not(:last-child) {
+    border-right: 1px solid var(--border-color);
+}
+
+/* Index name */
+.market-index-name {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Index value */
+.market-index-value {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+/* Daily change */
+.market-index-change {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Responsive layout */
+@media (max-width: 650px) {
+    .market-overview-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .market-index {
+        padding: 14px 0;
+    }
+
+    .market-index:first-child {
+        padding-top: 0;
+    }
+
+    .market-index:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .market-index-value {
+        font-size: 22px;
+    }
+}
