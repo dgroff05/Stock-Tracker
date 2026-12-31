@@ -11,7 +11,9 @@ import {
     ResponsiveContainer
 } from "recharts";
 
-import type { Stock, StockPricePoint } from "../types";
+import type { Stock, HistoricalStockPoint } from "../types";
+
+import "../css/StockPerformanceChart.css";
 
 /**
  * Available time periods for the stock chart.
@@ -26,7 +28,7 @@ type TimeRange = "1W" | "1M" | "3M" | "1Y" | "ALL";
  */
 interface StockPerformanceChartProps {
     stock: Stock;
-    priceHistory: StockPricePoint[];
+    priceHistory: HistoricalStockPoint[];
 }
 
 /**
@@ -49,7 +51,7 @@ function StockPerformanceChart({
      * We'll use actual date-based filtering once we have
      * a larger historical dataset from the backend.
      */
-    const getFilteredHistory = (): StockPricePoint[] => {
+    const getFilteredHistory = (): HistoricalStockPoint[] => {
 
         switch (timeRange) {
             case "1W":

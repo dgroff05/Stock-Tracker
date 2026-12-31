@@ -10,6 +10,8 @@ import {
 import type { Stock } from "../types";
 import { calculateMarketValue } from "../utils/stockCalculations";
 
+import "../css/PortfolioAllocation.css";
+
 /**
  * Information required by the allocation chart.
  */

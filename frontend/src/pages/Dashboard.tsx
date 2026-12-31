@@ -29,6 +29,8 @@ import {
 
 import StatCard from "../components/StatCard";
 
+import "../css/Dashboard.css";
+
 function Dashboard() {
     // create state var to auto-update component
     const [range, setRange] = useState("1W");
@@ -43,7 +45,6 @@ function Dashboard() {
 
         return (
             <div className="dashboard">
-                <title>Dashboard</title>
     
                 <div className="page-heading">
                     <div>

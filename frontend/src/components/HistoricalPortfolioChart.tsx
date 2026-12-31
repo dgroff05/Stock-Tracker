@@ -15,6 +15,8 @@ import {
     calculateHistoricalDrawdowns
 } from "../utils/stockCalculations";
 
+import "../css/HistoricalPortfolioChart.css";
+
 interface HistoricalPortfolioChartProps {
     historicalEquity: Map<string, number>;
     gainLossPercentage: number;

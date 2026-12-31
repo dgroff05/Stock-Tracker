@@ -13,6 +13,8 @@ import {
     Legend
 } from "recharts";
 
+import "../css/TradingActivity.css";
+
 interface TradingActivityProps {
     transactions: Transaction[];
 }

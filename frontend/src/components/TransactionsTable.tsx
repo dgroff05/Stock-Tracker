@@ -3,6 +3,7 @@ import type { Transaction, Stock } from "../types";
 import { ArrowUpDown, Download, Search } from "lucide-react";
 import Modal from "./Modal";
 
+import "../css/TransactionsTable.css";
 
 type SortColumn =
     | "ticker"
