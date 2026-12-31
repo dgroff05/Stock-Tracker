@@ -2,6 +2,7 @@
 import type { Stock } from "../types/index";
 import { calculateHerfindahlIndex, calculateHistoricalPortfolioReturns, calculateLargestPositionPercentage, calculateMaximumDrawdown, calculatePortfolioVolatility, calculateTop5HoldingConcentration, numberOfSectors } from "../utils/stockCalculations";
 
+import "../css/RiskDiversification.css";
 
 interface RiskDiversificationProps {
     stocks: Stock[];

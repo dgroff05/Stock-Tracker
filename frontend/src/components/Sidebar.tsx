@@ -15,6 +15,7 @@ import {
     ChevronLeft
 } from "lucide-react";
 
+import "../css/Sidebar.css";
 
 /**
  * Sets the information the sidebar will need

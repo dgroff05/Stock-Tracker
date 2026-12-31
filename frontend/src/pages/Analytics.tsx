@@ -16,6 +16,8 @@ import {
 import RiskDiversification from "../components/RiskDiversification";
 import TradingActivity from "../components/TradingActivity";
 
+import "../css/Analytics.css";
+
 function Analytics() {
 
     // Collect all unique historical dates

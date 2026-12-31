@@ -1,26 +1,41 @@
-/* 
-File to control all CSS file imports so we only have to import one file in App.tsx
-*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
+:root {
+    font-family: 'Inter', sans-serif;
+    color: #F1F5F9;
+    background: #101820;
 
-/* General Styling */
-@import "../App.css";
-@import "./Topbar.css";
-@import "./Sidebar.css";
-@import "./StatCard.css";
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
 
-/* Dashboard Styling */
-@import "./Dashboard.css";
+    --background: #101820;
+    --surface: #192630;
+    --surface-hover: #223541;
+    --border: #263743;
+    --accent: #75E6DA;
+    --text-primary: #F1F5F9;
+    --text-secondary: #AAB7C4;
+    --positive: #34C78A;
+    --negative: #F06B73;
+}
 
-/* Portfolio Styling */
-@import "./Portfolio.css";
-@import "./HoldingList.css";
-@import "./StockPerformanceChart.css";
-@import "./PortfolioAllocation.css";
-@import "./PositionsTable.css";
+* {
+    box-sizing: border-box;
+}
 
-/* Analytics Styling */
-@import "./Analytics.css";
-@import "./HistoricalPortfolioChart.css";
-@import "./RiskDiversification.css";
-@import "./TradingActivity.css";
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}

@@ -13,6 +13,8 @@ import {
 } from "../data/mockData";
 import { ShoppingCartPlus, Tag } from "lucide-react";
 
+import "../css/Portfolio.css";
+
 /**
  * Portfolio page
  *
@@ -45,7 +47,7 @@ function Portfolio() {
 
             {/* Page heading */}
             <div className="portfolio-page-header">
-                <title>Portfolio</title>
+                
                 <div>
                     <h2>Portfolio</h2>
                     <p>Manage and monitor your investments.</p>
