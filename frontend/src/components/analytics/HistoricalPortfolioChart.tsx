@@ -11,11 +11,10 @@ import {
     ResponsiveContainer
 } from "recharts";
 
-import {
-    calculateHistoricalDrawdowns
-} from "../utils/stockCalculations";
 
-import "../css/HistoricalPortfolioChart.css";
+
+import "../analytics/HistoricalPortfolioChart.css";
+import { calculateHistoricalDrawdowns } from "../../utils/stockCalculations";
 
 interface HistoricalPortfolioChartProps {
     historicalEquity: Map<string, number>;

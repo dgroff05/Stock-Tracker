@@ -27,9 +27,9 @@ import {
     transactions
 } from "../data/mockData";
 
-import StatCard from "../components/StatCard";
+import StatCard from "../components/general/StatCard";
 
-import "../css/Dashboard.css";
+import "../components/dashboard/Dashboard.css";
 
 function Dashboard() {
     // create state var to auto-update component

@@ -1,4 +1,4 @@
-import TransactionsTable from "../components/TransactionsTable";
+import TransactionsTable from "../components/transactions/TransactionsTable";
 import { transactions, stocks } from "../data/mockData";
 
 

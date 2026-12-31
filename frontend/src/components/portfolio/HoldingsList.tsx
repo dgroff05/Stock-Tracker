@@ -1,10 +1,10 @@
 
-import type { Stock } from "../types";
+import type { Stock } from "../../types";
 import { TrendingUp, TrendingDown, ArrowUpDown } from "lucide-react";
 import { useState } from "react";
-import { calculatePercentageReturn } from "../utils/stockCalculations";
+import { calculatePercentageReturn } from "../../utils/stockCalculations";
 
-import "../css/HoldingList.css";
+import "../portfolio/HoldingList.css";
 
 /**
  * Defines the information HoldingsList expects from its parent.

@@ -1,6 +1,6 @@
 
-import SectorAllocation from "../components/SectorAllocation";
-import HistoricalPortfolioChart from "../components/HistoricalPortfolioChart";
+import SectorAllocation from "../components/analytics/SectorAllocation";
+import HistoricalPortfolioChart from "../components/analytics/HistoricalPortfolioChart";
 
 import {
     stocks,
@@ -13,10 +13,10 @@ import {
     calculateHistoricalPortfolioEquity,
     calculatePortfolioReturn
 } from "../utils/stockCalculations";
-import RiskDiversification from "../components/RiskDiversification";
-import TradingActivity from "../components/TradingActivity";
+import RiskDiversification from "../components/analytics/RiskDiversification";
+import TradingActivity from "../components/analytics/TradingActivity";
 
-import "../css/Analytics.css";
+import "../components/analytics/Analytics.css";
 
 function Analytics() {
 

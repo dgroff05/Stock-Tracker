@@ -1,11 +1,11 @@
 
 import { useState } from "react";
 
-import HoldingsList from "../components/HoldingsList";
-import StockPerformanceChart from "../components/StockPerformanceChart";
-import PortfolioAllocation from "../components/PortfolioAllocation";
-import PortfolioSummary from "../components/PortfolioSummary";
-import PositionsTable from "../components/PositionsTable";
+import HoldingsList from "../components/portfolio/HoldingsList";
+import StockPerformanceChart from "../components/portfolio/StockPerformanceChart";
+import PortfolioAllocation from "../components/portfolio/PortfolioAllocation";
+import PortfolioSummary from "../components/portfolio/PortfolioSummary";
+import PositionsTable from "../components/portfolio/PositionsTable";
 
 import {
     stocks,
@@ -13,7 +13,7 @@ import {
 } from "../data/mockData";
 import { ShoppingCartPlus, Tag } from "lucide-react";
 
-import "../css/Portfolio.css";
+import "../components/portfolio/Portfolio.css";
 
 /**
  * Portfolio page

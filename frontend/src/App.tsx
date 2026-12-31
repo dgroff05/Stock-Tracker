@@ -1,12 +1,13 @@
 import { useState } from "react";
 
-import Sidebar from "./components/Sidebar";
-import Topbar from "./components/Topbar";
+import Sidebar from "./components/general/Sidebar";
+import Topbar from "./components/general/Topbar";
 
 import Dashboard from "./pages/Dashboard";
 import Portfolio from "./pages/Portfolio";
 import Analytics from "./pages/Analytics";
 import Transactions from "./pages/Transactions";
+import ExploreStocks from "./pages/ExploreStocks";
 
 import "../src/css/App.css";
 
@@ -38,6 +39,8 @@ function App() {
                         <Analytics />
                     ) : activePage === "Transactions" ? (
                         <Transactions />
+                    ) : activePage === "Explore Stocks" ? (
+                        <ExploreStocks />
                     ) : (
                         <div className="coming-soon">
                             <h1>{activePage}</h1>

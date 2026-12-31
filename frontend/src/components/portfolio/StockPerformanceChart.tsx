@@ -11,9 +11,9 @@ import {
     ResponsiveContainer
 } from "recharts";
 
-import type { Stock, HistoricalStockPoint } from "../types";
+import type { Stock, HistoricalStockPoint } from "../../types";
 
-import "../css/StockPerformanceChart.css";
+import "../portfolio/StockPerformanceChart.css";
 
 /**
  * Available time periods for the stock chart.

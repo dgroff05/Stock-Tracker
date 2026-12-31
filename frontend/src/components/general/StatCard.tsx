@@ -4,7 +4,7 @@
 
 import type { LucideIcon } from "lucide-react";
 
-import "../css/StatCard.css";
+import "../general/StatCard.css";
 
 interface StatCardProps {
     title: string;

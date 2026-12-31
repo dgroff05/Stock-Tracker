@@ -1,9 +1,9 @@
 import { useState } from "react";
-import type { Transaction, Stock } from "../types";
+import type { Transaction, Stock } from "../../types";
 import { ArrowUpDown, Download, Search } from "lucide-react";
-import Modal from "./Modal";
+import Modal from "../general/Modal";
 
-import "../css/TransactionsTable.css";
+import "../transactions/TransactionsTable.css";
 
 type SortColumn =
     | "ticker"

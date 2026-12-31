@@ -1,6 +1,6 @@
 
-import type { Transaction } from "../types";
-import { calculateMonthlyTradingActivity, calculateTradingActivitySummary, getBiggestBuy, getBiggestSell } from "../utils/stockCalculations";
+import type { Transaction } from "../../types";
+import { calculateMonthlyTradingActivity, calculateTradingActivitySummary, getBiggestBuy, getBiggestSell } from "../../utils/stockCalculations";
 
 import {
     BarChart,
@@ -13,7 +13,7 @@ import {
     Legend
 } from "recharts";
 
-import "../css/TradingActivity.css";
+import "../analytics/TradingActivity.css";
 
 interface TradingActivityProps {
     transactions: Transaction[];

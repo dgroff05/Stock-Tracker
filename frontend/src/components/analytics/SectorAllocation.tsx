@@ -7,74 +7,67 @@ import {
     ResponsiveContainer
 } from "recharts";
 
-import type { Stock } from "../types";
-import { calculateMarketValue } from "../utils/stockCalculations";
-
-import "../css/PortfolioAllocation.css";
+import type { Stock } from "../../types/index";
+import { calculateSectorAllocation } from "../../utils/stockCalculations";
 
 /**
  * Information required by the allocation chart.
  */
-interface PortfolioAllocationProps {
+interface SectorAllocationProps {
     stocks: Stock[];
 }
 
+
+// Makes sector keys more user friendly instead of all lowercase
+function formatSectorName(sector: string): string {
+    return sector
+        .split(" ")
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+}
+
 /**
- * Colors used for the different holdings in the donut chart.
+ * Colors used for the different sectors in the donut chart.
  *
- * Additional holdings cycle through these colors.
+ * Additional sectors cycle through these colors.
  */
 const ALLOCATION_COLORS = [
-    "#75E6DA",
-    "#5586A6",
-    "#A78BFA",
-    "#E5A85B",
-    "#F06B73",
-    "#6EBF8B",
-    "#D18BC5",
-    "#8BA5D9",
-    "#C5B36A",
-    "#70B9B0",
-    "#A3A3A3",
-    "#D68A65"
+    "#E88973",
+    "#D9AA58",
+    "#86A98B",
+    "#C68BA5",
+    "#718EAD",
+    "#C77C48",
+    "#69AFA3",
+    "#9B91B8",
+    "#C5B96F",
+    "#B96F70",
+    "#89949D"
 ];
 
 /**
  * Displays how the user's portfolio is distributed
- * across their individual stock holdings.
+ * across their stock sectors.
  */
-function PortfolioAllocation({
+function SectorAllocation({
     stocks
-}: PortfolioAllocationProps) {
+}: SectorAllocationProps) {
 
-    /**
-     * Convert the Stock objects into chart data.
-     *
-     * Each holding gets a market value and allocation percentage.
-     */
-    const allocationData = stocks.map((stock) => {
+    // Gets the data needed for the pie chart
+    const sectors = (calculateSectorAllocation(stocks));
 
-        const marketValue = calculateMarketValue(stock);
-
-        return {
-            ticker: stock.ticker,
-            marketValue,
-            shares: stock.shares
-        };
-    });
-
-    // Calculate the total market value of all holdings.
-    const totalValue = allocationData.reduce(
-        (total, stock) => total + stock.marketValue,
+    // Calculate the total market value of all sectors.
+    const totalValue = sectors.reduce(
+        (total, sector) => total + sector.marketValue,
         0
     );
 
-    // Calculate the percentage represented by each holding.
-    const chartData = allocationData.map((stock) => ({
-        ...stock,
+    // Calculate the percentage represented by each sector.
+    const chartData = sectors.map((sector) => ({
+        ...sector,
         percentage:
             totalValue > 0
-                ? (stock.marketValue / totalValue) * 100
+                ? (sector.marketValue / totalValue) * 100
                 : 0
     }));
 
@@ -90,14 +83,14 @@ function PortfolioAllocation({
             <div className="allocation-header">
                 <div>
                     <p className="chart-subtitle">
-                        PORTFOLIO BREAKDOWN
+                        SECTOR ALLOCATION BREAKDOWN
                     </p>
 
-                    <h3>Portfolio Allocation</h3>
+                    <h3>Portfolio Sector Allocation</h3>
                 </div>
 
                 <span className="allocation-position-count">
-                    {stocks.length} Positions
+                    {stocks.length} Positions Across {sectors.length} Sectors
                 </span>
             </div>
 
@@ -114,7 +107,7 @@ function PortfolioAllocation({
                                 <Pie
                                     data={chartData}
                                     dataKey="marketValue"
-                                    nameKey="ticker"
+                                    nameKey="type"
                                     cx="50%"
                                     cy="50%"
                                     innerRadius="62%"
@@ -122,9 +115,9 @@ function PortfolioAllocation({
                                     paddingAngle={2}
                                     stroke="none"
                                 >
-                                    {chartData.map((stock, index) => (
+                                    {chartData.map((sector, index) => (
                                         <Cell
-                                            key={stock.ticker}
+                                            key={sector.type}
                                             fill={
                                                 ALLOCATION_COLORS[
                                                     index % ALLOCATION_COLORS.length
@@ -135,9 +128,10 @@ function PortfolioAllocation({
                                 </Pie>
 
                                 <Tooltip
-                                    formatter={(value) =>
-                                        formatCurrency(Number(value))
-                                    }
+                                    formatter={(value, name) => [
+                                        formatCurrency(Number(value)),
+                                        formatSectorName(String(name))
+                                    ]}
                                     contentStyle={{
                                         background: "var(--surface)",
                                         border: "1px solid var(--border)",
@@ -157,12 +151,12 @@ function PortfolioAllocation({
 
                     </div>
 
-                    {/* Holding allocation legend */}
+                    {/* Sector allocation legend */}
                     <div className="allocation-legend">
 
-                        {chartData.map((stock, index) => (
+                        {chartData.map((sector, index) => (
                             <div
-                                key={stock.ticker}
+                                key={sector.type}
                                 className="allocation-legend-item"
                             >
 
@@ -178,18 +172,18 @@ function PortfolioAllocation({
                                         }}
                                     />
 
-                                    <span>{stock.ticker}</span>
+                                    <span>{formatSectorName(sector.type)}</span>
 
                                 </div>
 
                                 <div className="allocation-legend-value">
 
                                     <span>
-                                        {stock.percentage.toFixed(1)}%
+                                        {sector.percentage.toFixed(1)}%
                                     </span>
 
                                     <span>
-                                        {formatCurrency(stock.marketValue)}
+                                        {formatCurrency(sector.marketValue)}
                                     </span>
 
                                 </div>
@@ -203,7 +197,7 @@ function PortfolioAllocation({
 
             ) : (
                 <div className="allocation-empty-state">
-                    No portfolio holdings to display.
+                    No portfolio sectors to display.
                 </div>
             )}
 
@@ -211,4 +205,4 @@ function PortfolioAllocation({
     );
 }
 
-export default PortfolioAllocation;
+export default SectorAllocation;

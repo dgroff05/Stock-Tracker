@@ -4,7 +4,7 @@
 
 import {Search, Bell, Settings, User} from "lucide-react";
 
-import "../css/Topbar.css";
+import "../general/Topbar.css";
 
 // declare what topbar needs
 interface TopbarProps {

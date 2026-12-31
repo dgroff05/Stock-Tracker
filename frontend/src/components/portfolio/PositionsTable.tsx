@@ -1,8 +1,8 @@
 import { useState } from "react";
-import type { Stock } from "../types";
+import type { Stock } from "../../types";
 import { ArrowUpDown, TrendingUp, TrendingDown, Letters, Search } from "lucide-react";
-import { calculatePercentageReturn, calculateMarketValue, calculateUnrealizedGainLoss } from "../utils/stockCalculations";
-import "../css/PositionsTable.css";
+import { calculatePercentageReturn, calculateMarketValue, calculateUnrealizedGainLoss } from "../../utils/stockCalculations";
+import "../portfolio/PositionsTable.css";
 
 type SortColumn =
     | "ticker"

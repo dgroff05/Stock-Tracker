@@ -1,6 +1,6 @@
 import { useEffect, useId, type ReactNode } from "react";
 import { X } from "lucide-react";
-import "../css/Modal.css";
+import "../general/Modal.css";
 
 interface ModalProps {
     isOpen: boolean;

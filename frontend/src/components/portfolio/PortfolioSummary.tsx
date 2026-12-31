@@ -1,7 +1,7 @@
 
-import type { Stock } from "../types";
+import type { Stock } from "../../types";
 
-import StatCard from "./StatCard";
+import StatCard from "../general/StatCard";
 
 import {
     calculateMarketValue,
@@ -10,7 +10,7 @@ import {
     getLargestPosition,
     getBestPerformer,
     getWorstPerformer
-} from "../utils/stockCalculations";
+} from "../../utils/stockCalculations";
 
 import { 
     Briefcase,  
