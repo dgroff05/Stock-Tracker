@@ -1,0 +1,76 @@
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+
+/* ==============================
+   Main Content
+============================== */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==============================
+  Reused Styling
+============================== */
+
+.positive {
+  color: var(--positive);
+}
+
+.negative {
+  color: var(--negative);
+}
+
+.warning {
+  color: rgba(255, 255, 0, 0.906);
+}
+
+
+.coming-soon {
+  padding: 50px 0;
+}
+
+.coming-soon p {
+  color: var(--text-secondary);
+}
+
+/* Responsive layouts */
+
+@media (max-width: 700px) {
+  .sidebar {
+      width: 76px;
+  }
+
+  .sidebar:not(.collapsed) {
+      width: 76px;
+  }
+
+  .sidebar-brand span,
+  .nav-section-title,
+  .nav-item span {
+      display: none;
+  }
+
+  .nav-item {
+      justify-content: center;
+  }
+
+  .page-content {
+      padding: 20px 14px;
+  }
+
+  .topbar {
+      padding: 0 16px;
+  }
+
+  .section-header {
+      align-items: flex-start;
+      flex-direction: column;
+  }
+
+}

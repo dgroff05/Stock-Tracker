@@ -1,0 +1,29 @@
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 20px;
+  }
+  
+  .stat-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+  
+  .stat-card-header svg {
+    color: var(--accent);
+  }
+  
+  .stat-card h3 {
+    font-size: clamp(18px, 2vw, 25px);
+    margin: 18px 0 8px;
+    font-weight: 600;
+  }
+  
+  .stat-card p {
+    font-size: 12px;
+    margin: 0;
+  }
