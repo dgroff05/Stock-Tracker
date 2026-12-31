@@ -6,6 +6,7 @@ import Topbar from "./components/Topbar";
 import Dashboard from "./pages/Dashboard";
 import Portfolio from "./pages/Portfolio";
 import Analytics from "./pages/Analytics";
+import Transactions from "./pages/Transactions";
 
 // Import all  CSS styling under one file import
 import "../src/css/index.css";
@@ -36,6 +37,8 @@ function App() {
                         <Portfolio />
                     ) : activePage === "Analytics" ? (
                         <Analytics />
+                    ) : activePage === "Transactions" ? (
+                        <Transactions />
                     ) : (
                         <div className="coming-soon">
                             <h1>{activePage}</h1>
