@@ -94,17 +94,17 @@ function MarketMovers({
                             <p>No data available at this time.</p>
                         </div>
                         :
-                        
-                        displayedData.map((stock) =>
+                        // Only grab top 5 results
+                        displayedData.slice(0, 5).map((stock) =>
                             <div key={stock.ticker}>
                                 <span>{stock.ticker}</span>
 
                                 <span>{stock.companyName}</span>
 
-                                <span>{stock.price.toFixed(2)}</span>
+                                <span>${stock.price.toFixed(2)}</span>
 
                                 <span className={stock.changePercentage >= 0 ? "positive" : "negative"}>
-                                    {stock.changePercentage >= 0 ? "+" : "-"}
+                                    {stock.changePercentage >= 0 ? "+" : ""}
                                     {stock.changePercentage.toFixed(2)}%
                                 </span>
 

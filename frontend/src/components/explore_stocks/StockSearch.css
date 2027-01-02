@@ -80,7 +80,8 @@
     min-height: 64px;
     padding: 12px 18px;
 
-    background: transparent !important;
+    background-color: #192630 !important;
+    color: var(--text-primary);
     border: none;
     border-radius: 0;
     box-shadow: none;
@@ -95,8 +96,12 @@
     transition: background 0.15s ease;
 }
 
+.stock-search-result + .stock-search-result {
+    border-top: 1px solid var(--border-color);
+}
+
 .stock-search-result:hover {
-    background: var(--background-hover) !important;
+    background-color: #263743 !important;
 }
 
 .stock-search-result:focus-visible {
@@ -141,6 +146,7 @@
 .stock-search-no-results {
     padding: 24px 16px;
     text-align: center;
+    background-color: #192630 !important;
     color: var(--text-secondary);
     font-size: 13px;
 }

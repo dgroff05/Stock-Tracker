@@ -2,3 +2,7 @@ target/
 .vscode/
 
 StockTracker.env
+.env
+.env.*
+
+playground-1.mongodb.js
