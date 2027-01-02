@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "dev": "export ALPHA_VANTAGE_API_KEY=\"$(grep '^ALPHA_VANTAGE_API_KEY=' StockTracker.env | cut -d '=' -f 2-)\" && concurrently -k -n FRONTEND,BACKEND \"npm --prefix frontend run dev\" \"cd backend && ./mvnw spring-boot:run\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

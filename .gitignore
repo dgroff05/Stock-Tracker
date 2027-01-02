@@ -1,8 +1,25 @@
-target/
-.vscode/
+# MongoDB example file
+playground-1.mongodb.js
 
+# Node dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment variables
 StockTracker.env
 .env
 .env.*
+!.env.example
 
-playground-1.mongodb.js
+# Java / Maven build output
+target/
+
+# IDE files
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
